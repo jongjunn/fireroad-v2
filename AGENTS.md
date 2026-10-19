@@ -55,6 +55,8 @@ FIREROAD는 차량 제원·CCTV 판독·정적 진입곤란 정보를 결합하�
 - 리뷰: `.claude/agents/fireroad-reviewer.md`, 기준 `prompts/review-rubric.md`. 처리 결과는 `docs/v2/ai-review-log.md`.
 - 템플릿: `docs/specs/_template.md`, `docs/adr/_template.md`, `.github/pull_request_template.md`.
 - 팀원 온보딩: `docs/ai-collaboration.md`.
+- 운영 데이터 조회: 읽기 전용 MCP `mcp/fireroad-mcp.mjs`(`.mcp.json`). 쓰기 도구·신고 도메인 노출을 추가하지 않는다(ADR 0006).
+- 제품 LLM: 경로 설명만(ADR 0005). 판단을 LLM에 맡기지 않는다. 프롬프트 정본 `prompts/`, 평가 `evals/`.
 
 ## 검증
 

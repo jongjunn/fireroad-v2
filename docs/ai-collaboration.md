@@ -39,6 +39,20 @@ Codex는 파일 단위 읽기 차단이 없다. 비밀 파일은 저장소 밖�
 - AI가 틀린 것을 발견하면 `docs/mistakes.md`에 적고, 같은 실수를 막는 규칙·검사를 추가한다.
 - 결정을 바꾸면 원문을 지우지 말고 `⚠️ YYYY-MM-DD 정정`.
 
+## 3-1. 운영 데이터 조회 (MCP)
+
+`fireroad` MCP 서버는 판정·경로 근거를 **읽기만** 한다([ADR 0006](adr/0006-readonly-mcp.md)).
+
+- Claude Code: 루트 `.mcp.json`이 자동 등록된다. 처음 `claude` 실행 때 승인하면 된다. 백엔드 주소는 `FIREROAD_API_BASE`(기본 `http://localhost:8080`).
+- Codex: `~/.codex/config.toml`에 추가한다.
+  ```toml
+  [mcp_servers.fireroad]
+  command = "node"
+  args = ["mcp/fireroad-mcp.mjs"]
+  env = { FIREROAD_API_BASE = "http://localhost:8080" }
+  ```
+- 예: "pump-8로 모란시장 화점까지 경로 근거 보여줘" → `plan_route` → 막힌 구간의 `evidence_block`(STALE·DEMO_EVIDENCE 등)으로 왜 UNKNOWN인지 확인.
+
 ## 4. 하면 안 되는 것
 
 - 안전 규칙 완화(만료 기본값 늘리기, DEMO 기본 허용, `EvidencePolicy` 이유 삭제)를 ADR·사람 승인 없이 머지

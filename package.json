@@ -2,10 +2,14 @@
   "name": "fireroad-v2",
   "private": true,
   "scripts": {
-    "contracts:check": "node contracts/validate.mjs"
+    "contracts:check": "node contracts/validate.mjs",
+    "mcp": "node mcp/fireroad-mcp.mjs",
+    "mcp:test": "node --test mcp/test.mjs"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
     "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "zod": "^3.25.76"
   }
 }

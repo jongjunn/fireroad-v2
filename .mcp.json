@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fireroad": {
+      "command": "node",
+      "args": ["mcp/fireroad-mcp.mjs"],
+      "env": { "FIREROAD_API_BASE": "${FIREROAD_API_BASE:-http://localhost:8080}" }
+    }
+  }
+}

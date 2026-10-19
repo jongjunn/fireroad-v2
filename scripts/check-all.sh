@@ -6,6 +6,7 @@ repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)" || exit 1
 strict=0
 [[ "${1:-}" == "--strict" ]] && strict=1
 contracts_status=SKIP
+mcp_status=SKIP
 backend_status=FAIL
 frontend_status=SKIP
 ai_status=SKIP
@@ -17,6 +18,15 @@ elif (cd "$repo_root" && npm run contracts:check); then
     contracts_status=PASS
 else
     contracts_status=FAIL
+fi
+
+printf '\n[mcp]\n'
+if [[ ! -d "$repo_root/node_modules" ]]; then
+    printf 'npm ci 필요 · skip\n'
+elif (cd "$repo_root" && npm run -s mcp:test); then
+    mcp_status=PASS
+else
+    mcp_status=FAIL
 fi
 
 printf '\n[backend]\n'
@@ -65,11 +75,12 @@ fi
 
 printf '\n| 모듈 | 결과 |\n| --- | --- |\n'
 printf '| contracts | %s |\n' "$contracts_status"
+printf '| mcp | %s |\n' "$mcp_status"
 printf '| backend | %s |\n' "$backend_status"
 printf '| frontend | %s |\n' "$frontend_status"
 printf '| ai | %s |\n' "$ai_status"
 
-for status in "$contracts_status" "$backend_status" "$frontend_status" "$ai_status"; do
+for status in "$contracts_status" "$mcp_status" "$backend_status" "$frontend_status" "$ai_status"; do
     [[ "$status" == FAIL ]] && exit 1
     [[ "$strict" == 1 && "$status" == SKIP ]] && { printf 'strict: SKIP 은 실패로 처리\n'; exit 1; }
 done
