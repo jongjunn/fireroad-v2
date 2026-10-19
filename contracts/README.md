@@ -1,6 +1,6 @@
 # 판정 계약
 
-정본은 JSON Schema draft 2020-12인 [Reading](reading.schema.json)과 [CCTV API](cctv-api.schema.json)다. `$id`의 버전은 각각 `1.0.0`이며 식별자일 뿐 원격 스키마 다운로드가 필요하지 않다.
+정본은 JSON Schema draft 2020-12인 [Reading](reading.schema.json)·[CCTV API](cctv-api.schema.json)·[Route API](route-api.schema.json)다. `$id`의 버전은 각각 `1.0.0`이며 식별자일 뿐 원격 스키마 다운로드가 필요하지 않다.
 
 ## 흐름과 소유
 
@@ -10,6 +10,9 @@
 | --- | --- | --- |
 | reading.schema.json | ai가 생산, backend가 DB 컬럼·소비 형식 공동 관리 | 공통 예제·실데이터, ai build_reading 테스트, backend JDBC 파싱 테스트 |
 | cctv-api.schema.json | backend가 응답 소유, frontend가 소비 | MockMvc 실제 응답, frontend 예제 매핑 테스트 |
+| route-api.schema.json | backend가 응답 소유, frontend가 소비 | `RouteContractTest`(실제 직렬화), `fetchRoutePlan` 매핑 테스트 |
+
+`route-api.schema.json`(`$id` 1.0.0)은 `POST /api/route` 응답 중 `cctv_assessments[]`만 정의한다. `routes`·`warnings` 등 나머지 필드는 아직 계약 밖이며 최상위는 추가 키를 허용한다. `evidence_block`은 키가 항상 있고 null이면 막지 않았다는 뜻이다. 값이 있으면 `verdict`는 UNKNOWN이어야 한다(스키마가 강제). 사유 코드는 `EvidencePolicy.java`가 정본이라 enum으로 닫지 않으며, 소비자는 모르는 코드도 차단으로 취급한다. BFF가 BE 응답이 비었을 때 만드는 폴백 assessments는 이 계약의 생산 경계가 아니다.
 
 API 스키마의 `$defs/CctvResponse`는 상세, `$defs/CctvSummary`는 목록 항목, `$defs/CctvSummaryList`는 전체 목록이다. 루트는 이 세 형태를 구별해 허용한다. Java record 이름은 camelCase지만 JacksonConfig와 application.yml의 SNAKE_CASE 설정이 HTTP 이름을 결정한다. nullable record 필드는 API 키를 유지하고 프론트 매퍼는 일부 null을 undefined로 바꾼다. 목록 항목은 상세 매퍼의 입력이 아니므로 프론트 테스트는 상세 예제만 매핑한다.
 

@@ -107,6 +107,43 @@ test.skip("blocked or unresolved routes never become the recommended route, incl
   expect(screen.queryByText(/추천 경로/)).not.toBeInTheDocument();
 });
 
+const assessment = (edgeId: string, verdict: string, evidenceBlock?: string | null) => ({
+  edgeId,
+  coordinates: route.coordinates,
+  verdict,
+  cctvId: "camera-1",
+  confidence: 0.9,
+  ...(evidenceBlock === undefined ? {} : { evidenceBlock }),
+});
+
+test("step 3 explains why a segment's CCTV verdict was not used as evidence", async () => {
+  (fetch as jest.Mock).mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      routes: [route],
+      warnings: [],
+      assessments: [
+        assessment("alley-stale", "UNKNOWN", "STALE"),
+        assessment("alley-ok", "PASS", null),
+        assessment("alley-fallback", "UNKNOWN"),
+      ],
+    }),
+  });
+  render(<LiveDemoView />);
+  await step(3);
+  const stale = (await screen.findByText(/alley-stale/)).closest("li") as HTMLElement;
+  expect(stale).toHaveTextContent("오래되어 근거로 쓰지 않았습니다");
+  // 차단 사유가 없는 항목(null·필드 없음)은 기존 출력과 글자 하나 다르지 않다 — 어떤 긍정 문구도 붙이지 않는다.
+  const unblocked: Array<[string, string]> = [
+    ["alley-ok", "PASS"],
+    ["alley-fallback", "UNKNOWN"],
+  ];
+  for (const [id, verdict] of unblocked) {
+    const item = screen.getByText(new RegExp(id)).closest("li") as HTMLElement;
+    expect(item.textContent).toBe(`${id} · ${verdict}CCTV camera-1 · 판독 신뢰도 90%`);
+  }
+});
+
 test("shows an error and retries instead of substituting scripted routes", async () => {
   (fetch as jest.Mock).mockResolvedValueOnce({ ok: false }).mockResolvedValue(reply());
   render(<LiveDemoView />);

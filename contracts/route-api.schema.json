@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fireroad.shop/contracts/route-api/1.0.0",
+  "title": "Route API response (cctv_assessments only)",
+  "description": "POST /api/route 응답 중 cctv_assessments 만 정의한다. RouteResponse·RoutePlanResult.CctvAssessment record 가 정본이며 JSON 이름은 SNAKE_CASE 다. routes·warnings 등 나머지 필드는 아직 계약 밖이라 최상위 additionalProperties 를 열어 둔다. evidence_block 은 EvidencePolicy 가 판정을 근거로 못 쓴 이유이고 null 은 막지 않았다는 뜻이다. 값 집합은 EvidencePolicy.java 가 정본이며 소비자는 모르는 값도 차단으로 취급해야 하므로 enum 으로 닫지 않는다.",
+  "type": "object",
+  "required": ["cctv_assessments"],
+  "properties": {
+    "cctv_assessments": { "type": "array", "items": { "$ref": "#/$defs/CctvAssessment" } }
+  },
+  "$defs": {
+    "CctvAssessment": {
+      "type": "object",
+      "required": ["edge_id", "coordinates", "verdict", "cctv_id", "confidence", "evidence_block"],
+      "additionalProperties": false,
+      "properties": {
+        "edge_id": { "type": "string" },
+        "coordinates": {
+          "description": "[lon, lat] 쌍의 목록.",
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+        },
+        "verdict": { "enum": ["PASS", "FAIL", "UNCERTAIN", "UNKNOWN"] },
+        "cctv_id": { "type": ["string", "null"] },
+        "confidence": { "type": "number" },
+        "evidence_block": {
+          "description": "판정을 근거로 못 쓴 이유 코드. null 이면 막지 않았다. 값이 있으면 verdict 는 UNKNOWN 이어야 한다.",
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      },
+      "if": { "properties": { "evidence_block": { "type": "string" } }, "required": ["evidence_block"] },
+      "then": { "properties": { "verdict": { "const": "UNKNOWN" } } }
+    }
+  }
+}

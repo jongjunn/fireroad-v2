@@ -1,0 +1,7 @@
+{
+  "cctv_assessments": [
+    { "edge_id": "poly-stale", "coordinates": [[127.14, 37.44], [127.14005, 37.44005]], "verdict": "UNKNOWN", "cctv_id": "cctv-example-1", "confidence": 0.9, "evidence_block": "STALE" },
+    { "edge_id": "poly-ok", "coordinates": [[127.15, 37.45], [127.15005, 37.45005]], "verdict": "PASS", "cctv_id": "cctv-example-2", "confidence": 0.9, "evidence_block": null },
+    { "edge_id": "poly-none", "coordinates": [], "verdict": "UNKNOWN", "cctv_id": null, "confidence": 0.0, "evidence_block": null }
+  ]
+}

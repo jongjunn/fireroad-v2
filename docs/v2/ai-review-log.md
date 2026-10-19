@@ -25,4 +25,6 @@ AI 리뷰(`fireroad-reviewer`, rubric `prompts/review-rubric.md`)의 지적마�
 | 14 | c | 새 응답 필드 `cctv_assessments[].evidence_block`이 `contracts/` 밖 | 보류 | 경로 API는 2단계 계약 범위(Reading·CCTV API) 밖. 프론트가 이 필드를 표시하는 작업 때 경로 응답 스키마를 추가(ADR 0004 후속) |
 | 15 | c | allow-demo=true일 때 시연 근거로 해제된 경로를 응답이 구분 표시하지 않음 | 보류 | 프론트 CCTV 팝업은 이미 `demo_assignment`로 "동일 영상 재사용 시연"을 표시. 경로 응답 표식은 #14와 함께 처리 |
 
+⚠️ 2026-10-20 정정: #14는 `contracts/route-api.schema.json` 추가로 처리했다(스펙 `docs/specs/2026-10-20-evidence-block-display.md`). #15(allow-demo 표식)는 이번 작업 범위 밖이라 여전히 보류다.
+
 검증: backend 162 통과 · ai 396 통과 · contracts PASS · frontend PASS (`check-all --strict`).
