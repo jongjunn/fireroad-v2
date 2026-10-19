@@ -48,5 +48,6 @@ v1 기준선의 frontend lint 오류 1건은 3단계에서 정리했다. 2026-10
 - [공통 규칙](AGENTS.md)과 각 모듈 `AGENTS.md`: 두 AI 도구가 함께 읽는 정본. `CLAUDE.md`는 import만 한다.
 - [계약](contracts/README.md) · ADR: [모노레포](docs/adr/0001-monorepo.md) · [AGENTS 정본](docs/adr/0002-agents-md-as-source.md) · [JSON Schema 계약](docs/adr/0003-contracts-json-schema.md) · [판정 근거 정책](docs/adr/0004-evidence-policy.md) · [LLM 경로 설명](docs/adr/0005-llm-route-explanation.md) · [읽기 전용 MCP](docs/adr/0006-readonly-mcp.md).
 - [AI 협업 가이드(팀원 온보딩)](docs/ai-collaboration.md) · [AI 보안](docs/ai-security.md) · [AI 실수 기록](docs/mistakes.md) · [AI 리뷰 처리 기록](docs/v2/ai-review-log.md).
+- **[AI 공통 자산 9종과 v1 대비 지표](docs/v2/ai-assets.md)**
 - [Codex 방향 검토(10-20)](docs/v2/review-codex-2026-10-20.md)
 - [v2 설계서](docs/v2/design.md) · [v1 기준선](docs/v2/baseline.md) · [2단계 기록](docs/v2/contracts.md).

@@ -1,0 +1,31 @@
+# PR 마다 fireroad-reviewer 기준(prompts/review-rubric.md)으로 AI 리뷰를 코멘트로 남긴다.
+# AI 는 승인하지 않는다 — 리뷰 코멘트만. 머지는 check.yml 통과 + 사람 승인.
+# 필요: 저장소 시크릿 ANTHROPIC_API_KEY. 포크 PR 에는 시크릿이 없어 실행되지 않는다(의도).
+name: ai-review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            저장소 루트의 AGENTS.md 와 prompts/review-rubric.md 를 읽고, 그 기준과 출력 형식 그대로
+            이 PR(${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }})을 리뷰해 PR 코멘트 하나로 남겨라.
+            코드를 수정하거나 커밋하지 않는다. 승인하지 않는다.
+          claude_args: >-
+            --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*)"
