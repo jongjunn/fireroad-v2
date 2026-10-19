@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
+import { referenceScore } from "../explanation-source";
 import type { RouteCandidate } from "../types";
 
 interface CandidateCardProps {
@@ -22,13 +23,13 @@ const RANK_DOT_COLORS = ["#6B9BD1", "#f59e0b", "#10b981"];
  *
  * ⚠️ 클릭 · 지도에 미리보기 겹침 → `[이 경로로 변경]` 눌러야 상단 결정 자리와 스왑
  *    (§FRONTEND_SPEC v0.2 §5-2 시나리오 B).
- * ⚠️ 통과확률 숫자는 크게 · 나머지 메타(ETA · 거리)는 부속.
+ * ⚠️ 참고 점수(규칙 기반·확률 아님)는 크게 · 나머지 메타(ETA · 거리)는 부속.
  * ⚠️ **hover subtle elevation** (§design-lab guide 4.4 · motion motivated) —
  *    "이 카드는 클릭 가능하다" 는 어포던스 · 얕은 shadow + border 톤.
  * ⚠️ **focus-visible ring** — 키보드 내비게이션 (§CLAUDE.md a11y).
  */
 export function CandidateCard({ candidate, previewing, onPreview, onPromote }: CandidateCardProps) {
-  const probPct = Math.round(candidate.passableProb * 100);
+  const score = referenceScore(candidate.passableProb);
   const etaMin = Math.floor(candidate.etaSec / 60);
   const etaSec = candidate.etaSec % 60;
 
@@ -53,8 +54,8 @@ export function CandidateCard({ candidate, previewing, onPreview, onPromote }: C
             {candidate.rank}순위
           </span>
           <span className="text-foreground tabular text-[15px] font-semibold">
-            {probPct}
-            <span className="text-muted-foreground ml-0.5 text-[11px]">%</span>
+            {score}
+            <span className="text-muted-foreground ml-0.5 text-[11px]">점</span>
           </span>
           {impassable && (
             <span className="bg-danger/15 text-danger rounded px-1.5 py-0.5 text-[10px] font-medium">

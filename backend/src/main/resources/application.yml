@@ -29,6 +29,16 @@ app:
       max-age: ${ROUTING_EVIDENCE_MAX_AGE:PT30M}
       allow-demo: ${ROUTING_ALLOW_DEMO_EVIDENCE:false}
 
+  # 경로 근거 LLM 설명. 기본 꺼짐 — 끄면 규칙 기반 설명만 쓴다. 켜려면 ANTHROPIC_API_KEY 와 함께 env 로.
+  # 판단(통과 여부)은 LLM 이 바꾸지 못한다. 출력은 ExplanationGuard 를 통과해야만 화면에 나간다.
+  llm:
+    enabled: ${LLM_EXPLANATION_ENABLED:false}
+    model: ${LLM_EXPLANATION_MODEL:claude-opus-5-5}
+    timeout: ${LLM_EXPLANATION_TIMEOUT:PT8S}
+    price:
+      input-usd-per-mtok: 4.0
+      output-usd-per-mtok: 20.0
+
   # ── 파일 저장소(S3) ──
   # 버킷 이름을 코드에 박지 않는다. dev/prod 버킷을 나누거나 이름이 바뀌어도 코드는 안 건드린다.
   # 실제 값은 서버의 ~/deploy/backend.env 에만 있다(backend.env.example 참고).

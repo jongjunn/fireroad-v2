@@ -41,6 +41,8 @@ dependencies {
     //    (software.amazon.awssdk.services.s3.presigner.*). s3-presigner를 따로 적지 말 것.
     implementation platform('software.amazon.awssdk:bom:2.34.0')
     implementation 'software.amazon.awssdk:s3'
+    // 경로 근거 LLM 설명(app.llm.enabled=true 일 때만 호출). 키는 ANTHROPIC_API_KEY env.
+    implementation 'com.anthropic:anthropic-java:2.34.0'
 
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
@@ -54,6 +56,22 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+// 프롬프트 정본은 저장소 루트 prompts/ — 빌드 때 classpath:prompts/ 로 복사한다(사본을 두지 않는다).
+tasks.named('processResources') {
+    from('../prompts') { into 'prompts' }
+}
+
 tasks.named('test') {
-    useJUnitPlatform()
+    useJUnitPlatform { excludeTags 'live' }
+}
+
+// 실제 Claude API 를 부르는 평가(비용 발생). ANTHROPIC_API_KEY 가 있을 때 수동 실행: ./gradlew liveEval
+tasks.register('liveEval', Test) {
+    description = '경로 설명 LLM 평가셋 실행 → docs/v2/evals/'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform { includeTags 'live' }
+    outputs.upToDateWhen { false }
+    testLogging { showStandardStreams = true }
 }

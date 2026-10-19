@@ -1,3 +1,5 @@
+import type { ExplanationSource } from "./explanation-source";
+
 /**
  * 경로 UI 계약 — BE `POST /route` 응답 shape 그대로.
  *
@@ -14,7 +16,10 @@ export interface RouteCandidate {
   etaSec: number;
   /** m 단위 거리. */
   distanceM: number;
-  /** 0~1 · 히트맵·카드 대문에 %로 표시. */
+  /**
+   * 0~1 · 규칙 기반 참고 점수(BE RoutePlanner 의 고정값·해제 비율). **확률이 아니다** — 화면에 %로 표기하지 않는다.
+   * ⚠️ 2026-10-20 정정: 이전 주석은 "%로 표시". 현장 검증·보정 근거가 없어 확률 표기를 뺀다.
+   */
   passableProb: number;
   /**
    * 지금 선택된 차량이 이 경로를 통과 가능한지 — BE 가 3층 의사결정(정적 no-go × CCTV verdict ×
@@ -32,8 +37,10 @@ export interface RouteCandidate {
    * 있어 하드 차단은 아니지만 상황실이 "재검증 필요" 배지로 표시할 수 있게 한다.
    */
   hasUnresolvedStaticNoGo?: boolean;
-  /** LLM 근거 요약 (5줄 이하). 마크다운 아님 · 평문. */
+  /** 근거 요약 · 평문. 누가 썼는지는 explanationSource. */
   explanation: string;
+  /** LLM(가드 통과) · RULE · RULE_FALLBACK. 옛 응답엔 없음 → RULE. */
+  explanationSource?: ExplanationSource;
   /** 제외된 도로 링크들 — 근거 카드 하단에 리스트. */
   excludedReasons: ExcludedReason[];
 }

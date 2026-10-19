@@ -23,6 +23,8 @@ public class RouteCandidate {
     // planner's uncertainty forward to the UI (yellow badge candidate).
     private boolean hasUnresolvedStaticNoGo;
     private String explanation = "";
+    // 설명을 누가 썼나: RULE(규칙 기반) · LLM(가드 통과) · RULE_FALLBACK(LLM 실패·가드 위반으로 규칙 사용).
+    private String explanationSource = "RULE";
     private List<ExcludedReason> excludedReasons = List.of();
 
     public RouteCandidate(int rank, List<double[]> coordinates, String polyline, int etaSec, double distanceM) {
@@ -44,5 +46,6 @@ public class RouteCandidate {
     public List<String> unlockedByCctv() { return unlockedByCctv; }
     public boolean hasUnresolvedStaticNoGo() { return hasUnresolvedStaticNoGo; }
     public String explanation() { return explanation; }
+    public String explanationSource() { return explanationSource; }
     public List<ExcludedReason> excludedReasons() { return excludedReasons; }
 }

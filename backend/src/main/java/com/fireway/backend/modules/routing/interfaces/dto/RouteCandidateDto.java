@@ -18,12 +18,13 @@ public record RouteCandidateDto(int rank, List<double[]> coordinates, String pol
         @JsonProperty("unlocked_by_cctv") List<String> unlockedByCctv,
         @JsonProperty("has_unresolved_static_no_go") boolean hasUnresolvedStaticNoGo,
         String explanation,
+        @JsonProperty("explanation_source") String explanationSource,
         @JsonProperty("excluded_reasons") List<ExcludedReasonDto> excludedReasons) {
     public static RouteCandidateDto from(RouteCandidate route) {
         return new RouteCandidateDto(route.rank(), route.coordinates(), route.polyline(), route.etaSec(),
                 route.distanceM(), route.passableProb(), route.meetsGoldenTime(),
                 route.passableForVehicle(), route.unlockedByCctv(), route.hasUnresolvedStaticNoGo(),
-                route.explanation(),
+                route.explanation(), route.explanationSource(),
                 route.excludedReasons().stream().map(ExcludedReasonDto::from).toList());
     }
 }

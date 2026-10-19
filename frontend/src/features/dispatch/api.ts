@@ -3,6 +3,7 @@ import "server-only";
 import { beHeaders } from "@/features/_shared/be-headers";
 import type { LiveRouteResult } from "@/features/live/use-live-routes";
 
+import { toExplanationSource } from "./explanation-source";
 import type { RouteCandidate } from "./types";
 
 /**
@@ -27,6 +28,7 @@ interface BeRouteCandidate {
   unlocked_by_cctv?: string[];
   has_unresolved_static_no_go?: boolean;
   explanation?: string;
+  explanation_source?: string;
   excluded_reasons?: Array<{
     edge_id?: string;
     polygon_id?: string;
@@ -134,6 +136,7 @@ function toRouteCandidate(be: BeRouteCandidate): RouteCandidate {
     unlockedByCctv: be.unlocked_by_cctv ?? [],
     hasUnresolvedStaticNoGo: be.has_unresolved_static_no_go ?? true,
     explanation: be.explanation ?? "",
+    explanationSource: toExplanationSource(be.explanation_source),
     excludedReasons: (be.excluded_reasons ?? []).map((r) => ({
       edgeId: r.edge_id ?? r.polygon_id ?? "",
       reason: r.reason ?? "",

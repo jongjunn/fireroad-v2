@@ -3,6 +3,7 @@
 import { Sparkles, X } from "lucide-react";
 import Image from "next/image";
 
+import { explanationLabel } from "../explanation-source";
 import type { RouteCandidate } from "../types";
 
 interface EvidenceSheetProps {
@@ -25,6 +26,7 @@ interface EvidenceSheetProps {
  *    위에서 미끄러져 내려오는 신호가 "레이어가 뜬다" 는 컨텍스트 제공.
  */
 export function EvidenceSheet({ candidate, onClose }: EvidenceSheetProps) {
+  const label = explanationLabel(candidate.explanationSource);
   return (
     <div
       role="dialog"
@@ -52,15 +54,13 @@ export function EvidenceSheet({ candidate, onClose }: EvidenceSheetProps) {
       </div>
 
       <div className="space-y-4 px-4 py-4">
-        <section aria-label="AI 판독 정리">
+        <section aria-label={label.title}>
           <div className="text-muted-foreground mb-1.5 flex items-center gap-1.5 text-[10.5px] font-medium tracking-widest uppercase">
-            <Sparkles size={11} strokeWidth={2} className="text-primary" />
-            AI 판독 정리
+            {label.isAi && <Sparkles size={11} strokeWidth={2} className="text-primary" />}
+            {label.title}
           </div>
           <p className="text-foreground text-[12.5px] leading-relaxed">{candidate.explanation}</p>
-          <p className="text-muted-foreground mt-1.5 text-[10.5px]">
-            판독 결과입니다. 현장 상황과 함께 검토해 주세요.
-          </p>
+          <p className="text-muted-foreground mt-1.5 text-[10.5px]">{label.note}</p>
         </section>
 
         {candidate.excludedReasons.length > 0 && (

@@ -22,7 +22,8 @@ class RuleBasedExplanationBuilderTest {
         var builder = new RuleBasedExplanationBuilder();
         // 원본 5 개 (rank·eta·golden·prob·vehicle) + 신규 CCTV 서머리에 나오는 "정적 진입곤란 1건".
         assertThat(builder.build(route, RoutingTestFixtures.VEHICLE, 300))
-                .contains("2순위", "280초", "골든타임 5분 이내", "87%", "소형펌프차", "2.3m", "정적 진입곤란 1건");
+                .contains("2순위", "280초", "골든타임 5분 이내", "참고 점수 87/100", "소형펌프차", "2.3m", "정적 진입곤란 1건")
+                .doesNotContain("%", "확률");
         assertThat(builder.build(route, RoutingTestFixtures.VEHICLE, 400)).contains("골든타임 400초 이내");
     }
 }

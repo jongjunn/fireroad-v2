@@ -105,7 +105,8 @@ public class RoutePlanner {
         // Unknown and UNCERTAIN never authorize entry into a static no-go.
         route.setPassableForVehicle(failCount == 0 && unresolvedCount == 0);
         double unlockedRatio = touched.isEmpty() ? 1.0 : (double) unlockedCctvIds.size() / touched.size();
-        // Mock confidence score; unresolved evidence cannot authorize a route.
+        // 규칙 점수(0.05·0.60+해제 비율·0.96). 확률이 아니다 — 현장 검증·보정 근거가 없다. 필드명 passable_prob 는
+        // API 호환 때문에 유지하고, 화면·설명에서는 "참고 점수"로 표기한다(2026-10-20). 미해결 근거는 통과를 허가하지 않는다.
         if (!route.passableForVehicle()) {
             route.setPassableProb(0.05);
         } else {

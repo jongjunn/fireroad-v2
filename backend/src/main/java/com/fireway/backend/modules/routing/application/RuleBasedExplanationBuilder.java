@@ -38,7 +38,8 @@ public class RuleBasedExplanationBuilder implements ExplanationBuilder {
             cctvSummary = "정적 진입곤란 구간 없음.";
         }
         return String.format(Locale.ROOT,
-                "%d순위 후보 · 예상 %d초 (%s) · 통과확률 %.0f%% · 차량 %s(폭 %sm). %s",
+                // passable_prob 는 RoutePlanner 의 규칙 점수(고정값·해제 비율)다. 확률로 표기하지 않는다.
+                "%d순위 후보 · 예상 %d초 (%s) · 참고 점수 %.0f/100 · 차량 %s(폭 %sm). %s",
                 candidate.rank(), candidate.etaSec(), timeSummary, candidate.passableProb() * 100,
                 vehicle.name(), vehicle.widthM(), cctvSummary);
     }

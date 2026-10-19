@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
 
+import { referenceScore } from "../explanation-source";
 import type { RouteCandidate } from "../types";
 
 interface DecisionBannerProps {
@@ -56,7 +57,7 @@ export function DecisionBanner({
     );
   }
 
-  const probPct = Math.round(decision.passableProb * 100);
+  const score = referenceScore(decision.passableProb);
   const etaMin = Math.floor(decision.etaSec / 60);
   const etaSec = decision.etaSec % 60;
 
@@ -90,7 +91,7 @@ export function DecisionBanner({
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-6">
-          <MetricPill label="통과확률" value={`${probPct}%`} accent />
+          <MetricPill label="참고 점수" value={`${score}`} accent />
           <MetricPill label="ETA" value={`${etaMin}:${String(etaSec).padStart(2, "0")}`} />
           <MetricPill label="거리" value={`${(decision.distanceM / 1000).toFixed(2)} km`} />
         </div>
