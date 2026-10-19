@@ -1,0 +1,57 @@
+# FIREROAD v2 공통 규칙
+
+FIREROAD는 차량 제원·CCTV 판독·정적 진입곤란 정보를 결합하는 소방차 골목 진입 판단 서비스다.
+
+## 모듈과 계약
+
+| 경로 | 책임 | 모듈 규칙 |
+| --- | --- | --- |
+| `backend/` | Spring 판정 저장·경로·권한 | [AGENTS.md](backend/AGENTS.md) |
+| `ai/` | YOLO 판독·품질 | [AGENTS.md](ai/AGENTS.md) |
+| `frontend/` | Next.js 상황실·BFF | [AGENTS.md](frontend/AGENTS.md) |
+
+판정 계약은 현재 세 곳에 따로 정의되어 있다.
+- Java: `backend/src/main/java/com/fireway/backend/modules/cctv/domain/CctvReading.java`, 라우팅 투영 `backend/src/main/java/com/fireway/backend/modules/routing/domain/CctvVerdict.java`.
+- Python: `ai/src/schemas.py`의 `ReadingCore`와 `ai/src/adapters/`의 출력 조립.
+- TypeScript: `frontend/src/features/cctv/types.ts`와 `frontend/src/features/cctv/mapper.ts`.
+- **2단계에서 `contracts/`로 단일화 예정**. 현재 공통 스키마·계약 검증기는 없다.
+
+## 안전 불변식
+
+- 근거 없음·만료·품질 부족·시연(DEMO) 판정은 실제 경로의 PASS로 쓰지 않는다.
+- UNCERTAIN은 경로에서 FAIL로 취급한다. 미관측·알 수 없는 차종에 PASS를 채우지 않는다.
+- 근거: [`CctvVerdict.java`](backend/src/main/java/com/fireway/backend/modules/routing/domain/CctvVerdict.java)의 `verdictFor()`는 잘못된 폭·신뢰도·판정 누락을 UNKNOWN으로, `passes()`는 PASS만 참으로 처리한다.
+- 현재 이 객체에는 만료·DEMO·품질 메타데이터 검사가 없다. 위 불변식 전체가 v1 코드로 보장된다고 쓰지 않는다. 계약·안전 eval의 확장은 후속 단계다.
+- **AI 아닌 것을 AI라 부르지 않는다.** 정적 판독·규칙 기반 설명·목업·데모 재사용을 실제 AI 실행이나 현장 통행 검증으로 표현하지 않는다. 원칙은 `frontend/AGENTS.md`의 AI 기능 절에서 승계한다.
+
+## 작업과 결정
+
+- 이슈 → 스펙(`docs/specs/`) → 구현 → 테스트 → AI 리뷰 → **사람 승인 후 머지**.
+- 1 작업 = 1 PR, 변경 200줄 이하를 지향한다. AI는 사람 승인 단계를 대체하지 않는다.
+- 이번 1단계는 구조·규칙만 만든다. 제품 로직과 v1 기준선의 lint 오류를 바꾸지 않는다.
+- 결정 변경은 원문을 지우지 않고 `⚠️ YYYY-MM-DD 정정`으로 이유를 남긴다.
+- 정본 순위: 루트 `AGENTS.md`(규칙) > `docs/adr/`(결정) > 모듈 `AGENTS.md`(모듈 규칙) > 코드 주석.
+- v1 문서의 과거 계획·당시의 “v2” 표기는 이번 재구성의 구현 완료 증거가 아니다.
+- AI 실수 발견 시 `docs/mistakes.md`에 날짜·도구·증상·원인·추가한 규칙·검사를 기록한다.
+
+## 검증
+
+루트에서 `bash scripts/check-all.sh`를 사용한다. 모듈 디렉터리 기준 개별 명령은 다음과 같다.
+
+| 모듈 | 명령 | 실행 조건 |
+| --- | --- | --- |
+| backend | `./gradlew test --no-daemon` | Java 17, `JAVA_HOME` 없으면 `/opt/homebrew/opt/openjdk@17` 시도 |
+| frontend | `npx tsc --noEmit`; `npx eslint .`; `npx jest --ci` | `node_modules` 없으면 `npm ci 필요` 안내 후 SKIP |
+| ai | `python3.13 -m pytest -q` | Python 3.13 없으면 SKIP |
+
+SKIP은 통과 증거가 아니다. 이번 단계에서는 빌드·테스트를 실행하지 않고 리뷰어가 별도로 검증한다.
+정적 확인: `bash -n scripts/check-all.sh`, `.claude/settings.json` JSON 파싱.
+
+## AI 입력·보안
+
+- AI 입력 금지: `.env*`, `ai/data/raw/**`, `ai/configs/cameras.yaml`, 보정 파일(`ai/data/calibration/**` 등), 원본 영상.
+- 로그·프롬프트에 서명 URL·토큰·번호판/얼굴 원본을 넣지 않는다.
+- 비밀 파일은 저장소 밖에서 보관한다. `.gitignore`는 AI의 읽기 접근을 막는 기능이 아니다.
+- Claude 설정은 `.claude/settings.json`, 도구별 한계와 대응은 `docs/ai-security.md`를 따른다.
+- Codex는 `workspace-write` 샌드박스로 실행한다. 파일별 Read/Edit deny를 설정했다고 주장하지 않는다.
+- 커밋 전 비밀 스캔의 CI 연결은 **3단계 예정**이다. 현재 검사·차단 완료로 표시하지 않는다.
