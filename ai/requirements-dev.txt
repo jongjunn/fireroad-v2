@@ -1,0 +1,3 @@
+# pytest==9.1.1은 requirements.txt에 이미 고정되어 있다. 중복 선언하지 않는다.
+-r requirements.txt
+jsonschema==4.26.0

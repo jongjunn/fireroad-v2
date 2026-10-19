@@ -1,0 +1,25 @@
+{
+  "cctv_id": "contract-negative",
+  "edge_id": null,
+  "still_public_url": null,
+  "wall_width_m": 5,
+  "obstacle_width_m": 5.4,
+  "effective_width_m": -0.4,
+  "detected_objects": [{ "vehicle_class": "승용차", "confidence": 0.9, "bbox": [10, 20, 30, 40] }],
+  "verdict": { "pump-3.5": "FAIL", "pump-8": "FAIL" },
+  "confidence": 0,
+  "measured_at": "2026-10-19T00:00:00+00:00",
+  "method": "contract_fixture",
+  "calibration_error_m": 0.25,
+  "source_meta": {
+    "mode": "REPLAY",
+    "measurement_status": "computed",
+    "measurement_quality": { "flags": ["negative_effective_width"], "pass_blocked": true },
+    "model_version": "fixture-v1",
+    "calibration_scale_version": "vehicle_width_over_pixels_native_masks_v3",
+    "observed_at": "2026-10-18T23:59:00Z",
+    "lat": 37.43,
+    "lon": 127.13,
+    "s3_media": { "bucket": "example-bucket", "key": "fixtures/negative.png", "content_type": "image/png" }
+  }
+}

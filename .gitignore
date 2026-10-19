@@ -2,6 +2,8 @@
 .env.*
 !.env.example
 node_modules/
+/node_modules/
+/.npm-cache/
 build/
 .gradle/
 __pycache__/

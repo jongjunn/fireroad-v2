@@ -1,0 +1,8 @@
+{
+  "cctv_id": "invalid-confidence",
+  "confidence": 1.01,
+  "verdict": {},
+  "measured_at": "2026-10-19T00:00:00Z",
+  "method": "contract_fixture",
+  "source_meta": {}
+}

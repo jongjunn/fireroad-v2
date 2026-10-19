@@ -1,0 +1,8 @@
+{
+  "cctv_id": "contract-unobserved",
+  "still_public_url": "https://example.com/fixtures/cctv.jpg",
+  "verdict": {},
+  "measured_at": "2026-10-19T00:00:00Z",
+  "method": "contract_fixture",
+  "source_meta": { "future_extension": "preserved" }
+}

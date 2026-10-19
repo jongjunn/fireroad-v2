@@ -1,0 +1,7 @@
+{
+  "cctv_id": "invalid-original-source-local-path",
+  "verdict": {},
+  "measured_at": "2026-10-20T00:00:00Z",
+  "method": "contract_fixture",
+  "source_meta": { "original_source_url": "/Users/example/private/frame.png" }
+}

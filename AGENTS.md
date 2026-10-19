@@ -10,11 +10,21 @@ FIREROAD는 차량 제원·CCTV 판독·정적 진입곤란 정보를 결합하�
 | `ai/` | YOLO 판독·품질 | [AGENTS.md](ai/AGENTS.md) |
 | `frontend/` | Next.js 상황실·BFF | [AGENTS.md](frontend/AGENTS.md) |
 
-판정 계약은 현재 세 곳에 따로 정의되어 있다.
-- Java: `backend/src/main/java/com/fireway/backend/modules/cctv/domain/CctvReading.java`, 라우팅 투영 `backend/src/main/java/com/fireway/backend/modules/routing/domain/CctvVerdict.java`.
-- Python: `ai/src/schemas.py`의 `ReadingCore`와 `ai/src/adapters/`의 출력 조립.
-- TypeScript: `frontend/src/features/cctv/types.ts`와 `frontend/src/features/cctv/mapper.ts`.
-- **2단계에서 `contracts/`로 단일화 예정**. 현재 공통 스키마·계약 검증기는 없다.
+**정본은 [`contracts/`](contracts/README.md)의 JSON Schema**다. Reading은 `contracts/reading.schema.json`, CCTV HTTP 응답은 `contracts/cctv-api.schema.json`을 따른다.
+
+- 변경 절차: **스키마 먼저 수정 → examples 갱신 → 모듈 수정 → 검증 통과**.
+- **모듈 간 필드를 바꾸는 작업은 스키마 수정 없이 머지 금지**.
+- `npm run contracts:check`로 공통 예제·실데이터를 검증하고, 각 모듈 계약 테스트로 생산·소비 경계를 확인한다. 생성 코드는 없으며 테스트 미실행은 통과 증거가 아니다.
+
+⚠️ 2026-10-20 정정: 2단계에서 위 정본과 검증기를 추가했다([ADR 0003](docs/adr/0003-contracts-json-schema.md)). 아래는 정정 이전 1단계 기록이며, 언어별 구현 위치는 그대로 유지한다.
+
+> 판정 계약은 현재 세 곳에 따로 정의되어 있다.
+>
+> - Java: `backend/src/main/java/com/fireway/backend/modules/cctv/domain/CctvReading.java`, 라우팅 투영 `backend/src/main/java/com/fireway/backend/modules/routing/domain/CctvVerdict.java`.
+> - Python: `ai/src/schemas.py`의 `ReadingCore`와 `ai/src/adapters/`의 출력 조립.
+> - TypeScript: `frontend/src/features/cctv/types.ts`와 `frontend/src/features/cctv/mapper.ts`.
+>
+> **2단계에서 `contracts/`로 단일화 예정**. 현재 공통 스키마·계약 검증기는 없다.
 
 ## 안전 불변식
 
@@ -40,6 +50,7 @@ FIREROAD는 차량 제원·CCTV 판독·정적 진입곤란 정보를 결합하�
 
 | 모듈 | 명령 | 실행 조건 |
 | --- | --- | --- |
+| contracts | `npm run contracts:check` | 루트 `node_modules` 없으면 `npm ci 필요` 안내 후 SKIP |
 | backend | `./gradlew test --no-daemon` | Java 17, `JAVA_HOME` 없으면 `/opt/homebrew/opt/openjdk@17` 시도 |
 | frontend | `npx tsc --noEmit`; `npx eslint .`; `npx jest --ci` | `node_modules` 없으면 `npm ci 필요` 안내 후 SKIP |
 | ai | `python3.13 -m pytest -q` | Python 3.13 없으면 SKIP |

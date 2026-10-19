@@ -3,11 +3,12 @@ import json
 
 import pytest
 
-from scripts.build_moran_virtual_scenario import ROOT, SCENARIO_PATH, build_virtual_scenario
+from scripts.build_moran_virtual_scenario import SCENARIO_PATH, build_virtual_scenario
+from tests.helpers import moran_readings_with_test_media
 
 
 def test_virtual_scenario_preserves_evidence_and_distinguishes_vehicle_widths():
-    rows = json.loads((ROOT / 'data/cctv_readings_moran.json').read_text())
+    rows = moran_readings_with_test_media()
     before = deepcopy(rows)
     scenario = json.loads(SCENARIO_PATH.read_text())
     bundle = build_virtual_scenario(rows, scenario)

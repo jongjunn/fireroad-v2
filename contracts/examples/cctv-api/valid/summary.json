@@ -1,0 +1,8 @@
+{
+  "cctv_id": "contract-legacy",
+  "lat": null,
+  "lon": null,
+  "verdict": { "status": "PASS" },
+  "status": "PASS",
+  "measurement_status": null
+}

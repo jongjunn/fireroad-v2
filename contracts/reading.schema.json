@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fireroad.shop/contracts/reading/1.0.0",
+  "title": "Reading row (AI → cctv_readings)",
+  "description": "AI 인계 행. 최상위는 V3 cctv_readings 컬럼과 1:1이므로 additionalProperties=false. 형식 검증이며 경로 PASS 안전성이나 현장 통행을 보증하지 않는다.",
+  "type": "object",
+  "required": ["cctv_id", "verdict", "measured_at", "method", "source_meta"],
+  "additionalProperties": false,
+  "properties": {
+    "cctv_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "edge_id": { "type": ["string", "null"], "maxLength": 64 },
+    "still_public_url": {
+      "description": "공개 HTTP(S) URL 또는 미등록 null. 로컬 절대·상대 경로, file: URL, S3 객체 key는 금지. 영속 미디어 참조는 source_meta.s3_media에 보관한다.",
+      "type": ["string", "null"],
+      "pattern": "^https?://[^\\s/?#]+(?:[/?#][^\\s]*)?$",
+      "format": "uri"
+    },
+    "wall_width_m": { "type": "number" },
+    "obstacle_width_m": { "type": "number" },
+    "effective_width_m": {
+      "description": "음수 원값도 보존한다. 음수를 0으로 숨기거나 PASS로 바꾸지 않는다.",
+      "type": "number"
+    },
+    "detected_objects": {
+      "type": "array",
+      "items": {
+        "description": "신규 검출 객체. V3_1 fixture의 문자열 라벨도 읽을 수 있도록 허용한다.",
+        "anyOf": [{ "type": "string" }, {
+        "type": "object",
+        "properties": {
+          "vehicle_class": { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }
+        },
+        "additionalProperties": true
+        }]
+      }
+    },
+    "verdict": {
+      "description": "차종 id → PASS|FAIL|UNCERTAIN. 미관측·알 수 없는 차종은 키 없음으로 표현하고 소비자가 UNKNOWN으로 해석한다(CctvVerdict.verdictFor). backend는 옛 {status: ...} fixture도 읽고 API에 그대로 내보내지만 신규 Reading에서는 허용하지 않는다.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$", "not": { "const": "status" } },
+      "additionalProperties": { "enum": ["PASS", "FAIL", "UNCERTAIN"] }
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "measured_at": { "description": "분석 시각. 촬영 시각 observed_at과 구분한다.", "type": "string", "format": "date-time" },
+    "method": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "calibration_error_m": { "type": "number" },
+    "source_meta": {
+      "description": "실제 어댑터·스크립트·DB fixture의 출처 메타데이터. 확장 키를 보존하기 위해 additionalProperties=true. 아래 안전 메타데이터는 2단계에서 선택 필드이며, 3단계에서 필수화·경로 판단에 강제 예정. 이 스키마는 메타데이터와 판정의 안전 일관성을 강제하지 않는다.",
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "mode": { "description": "실행 출처 구분. 기존 decision_policy.mode는 폭 추정 허용 정책으로 의미가 다르다. 3단계에서 필수화·경로 판단에 강제 예정.", "enum": ["LIVE", "REPLAY", "DEMO"] },
+        "measurement_quality": {
+          "description": "build_reading이 기록하는 기존 품질 제한. 3단계에서 필수화·경로 판단에 강제 예정.",
+          "type": "object",
+          "properties": {
+            "flags": { "type": "array", "items": { "type": "string" } },
+            "pass_blocked": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        },
+        "model_version": { "description": "모델 버전. 3단계에서 필수화·경로 판단에 강제 예정.", "type": "string", "minLength": 1 },
+        "calibration_scale_version": { "description": "기존 키를 유지한다. ai/src/inference/calibration_store.py의 SCALE_VERSION(현재 vehicle_width_over_pixels_native_masks_v3). calibration_version을 중복 추가하지 않는다. 3단계에서 필수화·경로 판단에 강제 예정.", "type": "string", "minLength": 1 },
+        "observed_at": { "description": "촬영 시각. measured_at은 분석 시각이며 서로 대체하지 않는다. 3단계에서 필수화·경로 판단에 강제 예정.", "type": "string", "format": "date-time" },
+        "adapter": { "type": "string" },
+        "rtsp_url": {
+          "description": "기존 RTSP 어댑터 입력 식별자. authority의 userinfo를 거부하여 인증 정보가 든 URL을 저장·출력하지 않는다.",
+          "type": "string",
+          "pattern": "^rtsp://[^\\s/@?#]+(?:[/?#][^\\s]*)?$"
+        },
+        "frame_count": { "type": "integer", "minimum": 0 },
+        "frame_interval_sec": { "type": "number" },
+        "lat": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+        "lon": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "scenario": { "type": "string" },
+        "source_csv_id": { "type": "string" },
+        "address": { "type": "string" },
+        "target_distance_m": { "type": "number" },
+        "footage_note": { "type": "string" },
+        "footage_mode": { "description": "기존 fixture의 substitute_demo 또는 shared_pass_footage 등 영상 배치·재사용 종류. 실행 출처 mode와 구분한다.", "type": "string" },
+        "wall_width_source": { "type": "string" },
+        "width_reference_cctv_id": { "type": "string" },
+        "wall_width_scope": { "type": "string" },
+        "calibration_source_cctv_id": { "type": "string" },
+        "calibration_observations_available": { "type": "integer", "minimum": 0 },
+        "measurement_status": { "enum": ["computed", "unavailable"] },
+        "input_transport": { "type": "string" },
+        "original_source_url": {
+          "description": "원본 식별자. userinfo 없는 HTTP(S)·S3·RTSP URL 또는 영문·숫자·밑줄·하이픈으로 시작하는 세그먼트(이후 점도 허용)의 상대 식별자(예: moran/a18.png)를 허용한다. ai/scripts/link_moran_media.py는 식별자를 보존하고 s3_adapter.validate_media는 경로의 파일명만 비교하며, package_moran_runtime.py도 상대 식별자를 생성하므로 허용한다. 로컬 절대경로(/Users/·/home/·Windows 드라이브·UNC), file:·~·점으로 시작하는 세그먼트는 거부한다.",
+          "type": "string",
+          "pattern": "^(?:(?:https?|s3|rtsp)://[^\\s/@?#]+(?:[/?#][^\\s]*)?|[A-Za-z0-9_-][A-Za-z0-9._-]*(?:/[A-Za-z0-9_-][A-Za-z0-9._-]*)*)$"
+        },
+        "s3_media": { "$ref": "#/$defs/S3Media" },
+        "decision_policy": { "$ref": "#/$defs/DecisionPolicy" },
+        "road_region": { "$ref": "#/$defs/RoadRegion" },
+        "measurement_failure": {
+          "type": "object",
+          "properties": {
+            "code": { "type": "string" },
+            "message": { "type": "string" },
+            "attempted_at": { "type": "string", "format": "date-time" },
+            "attempted_road_region": { "anyOf": [{ "$ref": "#/$defs/RoadRegion" }, { "type": "null" }] },
+            "decision_policy": { "$ref": "#/$defs/DecisionPolicy" },
+            "input_transport": { "type": "string" },
+            "attempted_s3_media": { "anyOf": [{ "$ref": "#/$defs/S3Media" }, { "type": "null" }] }
+          },
+          "additionalProperties": true
+        },
+        "demo_assignment": {
+          "type": "object",
+          "properties": {
+            "evidence_cctv_id": { "type": "string" },
+            "shared_pass_footage": { "type": "boolean" },
+            "reassigned": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        },
+        "source": { "description": "V3_1 fixture 출처.", "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "S3Media": {
+      "type": "object",
+      "properties": {
+        "bucket": { "type": "string" },
+        "key": { "type": "string" },
+        "content_type": { "type": "string" },
+        "region": { "type": ["string", "null"] },
+        "original_filename": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "size_bytes": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "DecisionPolicy": {
+      "description": "기존 폭 출처 정책. mode=demo_estimated_width|measured_width_required는 실행 출처 mode=LIVE|REPLAY|DEMO와 구분한다.",
+      "type": "object",
+      "properties": {
+        "mode": { "enum": ["demo_estimated_width", "measured_width_required"] },
+        "allow_estimated_wall_width": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "RoadRegion": {
+      "type": "object",
+      "properties": {
+        "source_cctv_id": { "type": "string" },
+        "media_filename": { "type": "string" },
+        "frame_size": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2 },
+        "polygon": { "type": "array", "minItems": 3, "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } },
+        "annotation_source": { "type": "string" },
+        "filter_rule": { "type": "string" },
+        "version": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

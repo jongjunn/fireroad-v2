@@ -1,0 +1,11 @@
+{
+  "name": "fireroad-v2",
+  "private": true,
+  "scripts": {
+    "contracts:check": "node contracts/validate.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

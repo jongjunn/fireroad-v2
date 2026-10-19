@@ -2,9 +2,19 @@
 set -u
 
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)" || exit 1
+contracts_status=SKIP
 backend_status=FAIL
 frontend_status=SKIP
 ai_status=SKIP
+
+printf '\n[contracts]\n'
+if [[ ! -d "$repo_root/node_modules" ]]; then
+    printf 'npm ci 필요 · skip\n'
+elif (cd "$repo_root" && npm run contracts:check); then
+    contracts_status=PASS
+else
+    contracts_status=FAIL
+fi
 
 printf '\n[backend]\n'
 if (
@@ -50,11 +60,12 @@ else
 fi
 
 printf '\n| 모듈 | 결과 |\n| --- | --- |\n'
+printf '| contracts | %s |\n' "$contracts_status"
 printf '| backend | %s |\n' "$backend_status"
 printf '| frontend | %s |\n' "$frontend_status"
 printf '| ai | %s |\n' "$ai_status"
 
-if [[ "$backend_status" == FAIL || "$frontend_status" == FAIL || "$ai_status" == FAIL ]]; then
+if [[ "$contracts_status" == FAIL || "$backend_status" == FAIL || "$frontend_status" == FAIL || "$ai_status" == FAIL ]]; then
     exit 1
 fi
 exit 0

@@ -1,15 +1,15 @@
 from copy import deepcopy
 import json
-from pathlib import Path
 
 import pytest
 from scripts.build_moran_demo_scenario import build_scenario, SCENARIO_PATH
 from scripts.export_moran_bundle import export_bundle
+from tests.helpers import moran_readings_with_test_media
 
 
 @pytest.fixture
 def case():
-    rows = json.loads((Path(__file__).resolve().parents[1] / 'data/cctv_readings_moran.json').read_text())
+    rows = moran_readings_with_test_media()
     for r in rows:
         m = r['source_meta']; source = m.get('original_source_url') or r['still_public_url']
         m['s3_media'] = dict(bucket='test', key=r['cctv_id'], region='region',

@@ -1,0 +1,16 @@
+{
+  "cctv_id": "contract-demo",
+  "still_public_url": null,
+  "wall_width_m": 5,
+  "obstacle_width_m": 5.4,
+  "effective_width_m": -0.4,
+  "verdict": { "pump-3.5": "FAIL", "pump-8": "UNCERTAIN" },
+  "confidence": 0.9,
+  "content_type": "video/mp4",
+  "media_status": "failed",
+  "measurement_status": "unavailable",
+  "measured_at": "2026-10-19T09:00",
+  "measurement_failure_at": "2026-10-19T09:01:02.123456",
+  "media_url_expires_in_seconds": 600,
+  "demo_assignment": { "evidence_cctv_id": "contract-source", "shared_pass_footage": true, "reassigned": true }
+}

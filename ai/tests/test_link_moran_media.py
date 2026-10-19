@@ -1,14 +1,14 @@
 from contextlib import contextmanager
 from copy import deepcopy
-import json
 from pathlib import Path
 
 import pytest
 from scripts import link_moran_media as linker
+from tests.helpers import moran_readings_with_test_media
 
 
 def inputs():
-    readings = json.loads((Path(__file__).resolve().parents[1] / 'data/cctv_readings_moran.json').read_text())
+    readings = moran_readings_with_test_media()
     keys, files = {}, []
     for n, r in enumerate(readings):
         source = r['source_meta'].get('original_source_url') or r['still_public_url']

@@ -1,7 +1,7 @@
 [
   {
     "cctv_id": "cctv_moran_a18",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/SS_A_021(F1)_2020_11_30_16-002582.png",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a18",
     "wall_width_m": 5.6,
     "obstacle_width_m": 7.512740128135888,
@@ -186,7 +186,7 @@
   },
   {
     "cctv_id": "cctv_moran_a39",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/cctv_atypical_road_000481_00001.png",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a39",
     "wall_width_m": 7.6,
     "obstacle_width_m": 3.7913279165848914,
@@ -360,7 +360,7 @@
   },
   {
     "cctv_id": "cctv_moran_a21",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/cctv_atypical_road_000420.mp4",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a21",
     "wall_width_m": 6.08,
     "obstacle_width_m": 2.7391555303048256,
@@ -512,7 +512,7 @@
   },
   {
     "cctv_id": "cctv_moran_a10",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/cctv_atypical_road_000421.mp4",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a10",
     "wall_width_m": 6.08,
     "obstacle_width_m": 5.518896323142055,
@@ -615,7 +615,7 @@
   },
   {
     "cctv_id": "cctv_moran_a17",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/cctv_atypical_road_000422.mp4",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a17",
     "wall_width_m": 28.0,
     "obstacle_width_m": 5.6369506679972,
@@ -728,7 +728,7 @@
   },
   {
     "cctv_id": "cctv_moran_a41",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/cctv_atypical_road_000423.mp4",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a41",
     "wall_width_m": 6.08,
     "obstacle_width_m": 1.8814472666679756,
@@ -811,7 +811,7 @@
   },
   {
     "cctv_id": "cctv_moran_a34",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/cctv_atypical_road_000426.mp4",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a34",
     "wall_width_m": 6.08,
     "obstacle_width_m": 2.3019318623095435,
@@ -894,7 +894,7 @@
   },
   {
     "cctv_id": "cctv_moran_a54",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/cctv_atypical_road_000429.mp4",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a54",
     "wall_width_m": 6.08,
     "obstacle_width_m": 1.8,
@@ -1055,7 +1055,7 @@
   },
   {
     "cctv_id": "cctv_moran_a49",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/cctv_atypical_road_000433.mp4",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a49",
     "wall_width_m": 6.08,
     "obstacle_width_m": 3.1714615319704578,
@@ -1148,7 +1148,7 @@
   },
   {
     "cctv_id": "cctv_moran_a1",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/cctv_atypical_road_000434.mp4",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a1",
     "wall_width_m": 6.4,
     "obstacle_width_m": 2.388836314361602,
@@ -1253,7 +1253,7 @@
   },
   {
     "cctv_id": "cctv_moran_a59",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/cctv_atypical_road_000438.mp4",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a59",
     "wall_width_m": 6.0,
     "obstacle_width_m": 4.803731852959614,
@@ -1406,7 +1406,7 @@
   },
   {
     "cctv_id": "cctv_moran_a5",
-    "still_public_url": "/Users/yuganghyeon/orca/projects/FireWay/data/raw_images/cctv_atypical_road_000439.mp4",
+    "still_public_url": null,
     "edge_id": "cctv_moran_a5",
     "wall_width_m": 6.08,
     "obstacle_width_m": 2.32611891072854,

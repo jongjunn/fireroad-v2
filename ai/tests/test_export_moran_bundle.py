@@ -5,12 +5,12 @@ from pathlib import Path
 import pytest
 
 from scripts.export_moran_bundle import export_bundle
+from tests.helpers import moran_readings_with_test_media
 
 
 @pytest.fixture
 def readings():
-    path = Path(__file__).resolve().parents[1] / 'data/cctv_readings_moran.json'
-    return json.loads(path.read_text())
+    return moran_readings_with_test_media()
 
 
 def test_real_camera_points_preserve_verdicts_without_fake_road_mapping(readings):
@@ -58,7 +58,7 @@ def test_rejects_incomplete_or_conflicting_bundle(readings, change):
 
 def test_private_media_reference_without_temporary_url(readings):
     first = readings[0]
-    original = first['still_public_url']
+    original = first['source_meta']['original_source_url']
     first['source_meta']['original_source_url'] = original
     first['still_public_url'] = None
     first['source_meta']['s3_media'] = {
