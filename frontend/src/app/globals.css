@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * FireLoad 디자인 토큰.
+ *
+ * ⚠️ **다크가 기본이다** (야간 상황실). `<html>`에 `.dark`를 기본으로 붙이고, 라이트 토글이
+ *    선택된 저장값을 부트 스크립트에서 벗긴다(`layout.tsx`).
+ * ⚠️ **차가운 blue-navy 톤이다** — z-groupware의 warm `#1A1715`와 갈라놓았다. 공공기관
+ *    상황실 톤은 채도 낮은 파란 계열이 표준이다.
+ * ⚠️ **파스텔이지만 채도 낮게** — 캐주얼로 흐르지 않게. 강한 색은 `--danger`(진입 불가) 하나만.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* FireLoad 시맨틱 — 통과확률·차량 상태·시나리오 등 */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  /* 지도 히트맵 색 단계 (통과확률: 안전 → 주의 → 위험) */
+  --color-heat-safe: var(--heat-safe);
+  --color-heat-warn: var(--heat-warn);
+  --color-heat-danger: var(--heat-danger);
+
+  /* 차량 종류별 컬러 (파스텔 블루 계열 · 채도 낮게) */
+  --color-vehicle-small: var(--vehicle-small);
+  --color-vehicle-mid: var(--vehicle-mid);
+  --color-vehicle-large: var(--vehicle-large);
+
+  /* 라운드 · z-groupware보다 살짝 작게 (계기판 감) */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+
+  /*
+   * 모션 · design-lab guide "motion motivated" 원칙.
+   * fireload 는 상황실이라 최소치만 · 목적 있는 곳에만 (hover · 상태 진입 · AI 스트리밍).
+   * ⚠️ 지속시간은 §CLAUDE.md 디자인 토큰 100/150/250ms 규약.
+   */
+  --motion-fast: 100ms;
+  --motion-base: 150ms;
+  --motion-slow: 250ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /*
+   * Elevation · design-lab guide 4.4 "카드 shadow 는 hierarchy 있을 때만".
+   * fireload 는 다크 상황실 → 그림자 대신 border · 얕은 lift 만 hover 에.
+   */
+  --shadow-hover: 0 2px 8px -2px rgba(0, 0, 0, 0.25);
+}
+
+/*
+ * ─────────────────────────────────────────
+ * 라이트 (옵션) — `<html>`에 `.dark`가 없으면 이 값
+ * ⚠️ `--background`·`--card` 다 near-white. 카드는 얕은 그림자 대신 border로 띄운다.
+ * ─────────────────────────────────────────
+ */
+:root {
+  --background: #f6f7fa;
+  --surface: #ffffff;
+  --surface-2: #f0f2f6;
+  --foreground: #1a2233;
+  --card: #ffffff;
+  --card-foreground: #1a2233;
+  --popover: #ffffff;
+  --popover-foreground: #1a2233;
+  --primary: #4a6fa0;
+  --primary-foreground: #ffffff;
+  --secondary: #e8ecf3;
+  --secondary-foreground: #1a2233;
+  --muted: #f0f2f6;
+  --muted-foreground: #6b7889;
+  --accent: #e8ecf3;
+  --accent-foreground: #1a2233;
+  --destructive: #b56565;
+  --destructive-foreground: #ffffff;
+  --border: #dde2ea;
+  --input: #dde2ea;
+  --ring: #4a6fa0;
+
+  --success: #6ba385;
+  --warning: #c99a5f;
+  --danger: #b56565;
+
+  --heat-safe: #6ba385;
+  --heat-warn: #c99a5f;
+  --heat-danger: #b56565;
+
+  --vehicle-small: #7ea3c9;
+  --vehicle-mid: #5a7fa8;
+  --vehicle-large: #3a5a80;
+}
+
+/*
+ * ─────────────────────────────────────────
+ * 다크 (기본) — `<html>.dark`에서 활성화
+ * ⚠️ **순검정 금지** — 최저값 `#0F1520` (blue-black).
+ * ⚠️ **차갑고 낮은 채도** — 야간 상황실에서 눈이 덜 아프고, 색 정보(빨강 위험)가 더 두드러진다.
+ * ─────────────────────────────────────────
+ */
+.dark {
+  --background: #0f1520;
+  --surface: #182233;
+  --surface-2: #1e2a3d;
+  --foreground: #e6ebf3;
+  --card: #182233;
+  --card-foreground: #e6ebf3;
+  --popover: #182233;
+  --popover-foreground: #e6ebf3;
+  --primary: #6b9bd1;
+  --primary-foreground: #0f1520;
+  --secondary: #1e2a3d;
+  --secondary-foreground: #e6ebf3;
+  --muted: #1e2a3d;
+  --muted-foreground: #8b96ab;
+  --accent: #1e2a3d;
+  --accent-foreground: #e6ebf3;
+  --destructive: #d97a7a;
+  --destructive-foreground: #ffffff;
+  --border: #2a3648;
+  --input: #2a3648;
+  --ring: #6b9bd1;
+
+  --success: #7bc29a;
+  --warning: #e6b980;
+  --danger: #d97a7a;
+
+  --heat-safe: #7bc29a;
+  --heat-warn: #e6b980;
+  --heat-danger: #d97a7a;
+
+  --vehicle-small: #8fb4e3;
+  --vehicle-mid: #6b9bd1;
+  --vehicle-large: #4a70a0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  /*
+    ⚠️ 밀도 높게 — 기본 본문 13px. z-groupware(14px) 대비 살짝 조밀. 상황실 대시보드
+    특성상 정보가 많이 뜨는 화면이 정상이라, 폰트가 크면 오히려 목업 느낌이 든다.
+  */
+  font-family:
+    var(--font-sans),
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/*
+  숫자는 표에서 자릿수가 맞도록 tabular-nums 기본 적용 자리 마련.
+  개별 자리에서 `tabular-nums` 클래스로 명시적으로 켠다.
+*/
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * 접근성 · prefers-reduced-motion 켠 사용자에겐 애니메이션 전부 무효화.
+ * ⚠️ design-lab ai-interaction-patterns · web-design-guidelines 요구.
+ * ⚠️ transition·animation 모두 짧게 강제해서 시각적 점프 없이 즉시 최종 상태로 간다.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * 결정 배너 · 근거 카드 등 "AI 판정 결과" 가 새로 들어오는 순간을 부드럽게 알린다.
+ * ⚠️ design-lab guide "motion motivated" · 이 fade-in 은 "새 정보가 도착했다" 신호.
+ * ⚠️ 지도 위 overlay 시트 (evidence-sheet) 에도 재사용 · 위에서 미끄러져 내려오는 느낌.
+ */
+@keyframes fireload-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fireload-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fireload-enter-fade {
+  animation: fireload-fade-in var(--motion-slow) var(--motion-ease);
+}
+
+.fireload-enter-slide {
+  animation: fireload-slide-down var(--motion-slow) var(--motion-ease);
+}
