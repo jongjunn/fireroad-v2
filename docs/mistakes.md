@@ -2,6 +2,7 @@
 
 | 날짜 | 도구 | 증상 | 원인 | 추가한 규칙·검사 |
 | --- | --- | --- | --- | --- |
+| 2026-10-20 | Codex(구현) · Claude(리뷰) | 2단계에서 `test_moran_demo_scenario.py`의 `from pathlib import Path`를 지웠으나 `Path`가 계속 쓰여 테스트 6개 NameError. 커밋 `e344b8a`에 포함됨 | Codex는 AST 문법 검사만 했고(NameError는 못 잡음), 리뷰어는 ai 환경이 없어 pytest를 못 돌린 채 커밋 | import 복구. Python 3.13 venv 구성 후 v1 394 / v2 396 통과 확인. 규칙 추가: 검증 못 한 모듈을 바꾼 변경은 커밋에 "미실행 모듈" 명시, 다음 단계 전에 반드시 실행(AGENTS.md) |
 | 2026-10-20 | Codex | 신규 프론트 계약 테스트의 import 순서가 lint 실패 | 기존 simple-import-sort 규칙을 초안에 반영하지 못함 | 신규 파일만 ESLint 자동 정렬 후 재검사. 기존 middleware.ts 오류는 변경하지 않음 |
 | 2026-10-20 | Codex | 신규 프론트 계약 테스트의 examples 상대경로가 루트보다 한 단계 위를 가리킴 | __tests__ 기준 부모 디렉터리 수를 잘못 계산 | 경로를 다섯 단계로 수정. 테스트 실행과 별도로 Node path.resolve·existsSync로 실제 예제 디렉터리 존재를 정적으로 확인 |
 | 2026-10-20 | Claude(브리프) | 2단계 브리프가 API를 camelCase로 잘못 기술 → Codex가 Jackson SNAKE_CASE 설정을 확인해 실제 형식으로 바로잡음 | 브리프 작성 시 Java record 이름만 보고 실제 wire 형식을 확인하지 않음 | 브리프 작성자도 wire 형식은 Jackson 설정·기존 HTTP 테스트로 확인 후 기술 |

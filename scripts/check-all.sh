@@ -48,11 +48,12 @@ else
 fi
 
 printf '\n[ai]\n'
-if ! command -v python3.13 >/dev/null 2>&1; then
-    printf 'Python 3.13 필요 · skip\n'
+ai_python="$repo_root/ai/.venv/bin/python"
+if [[ ! -x "$ai_python" ]]; then
+    printf 'ai/.venv 필요 · README의 ai 환경 준비 참고 · skip\n'
 elif (
     cd "$repo_root/ai" || exit 1
-    python3.13 -m pytest -q
+    "$ai_python" -m pytest -q
 ); then
     ai_status=PASS
 else

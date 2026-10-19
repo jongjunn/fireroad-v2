@@ -40,7 +40,7 @@ git tag -a v1-contest -m "원티드 AI Championship 2026 본선 제출본" <커�
 | frontend `tsc --noEmit` | 오류 0 |
 | frontend `eslint` | **error 1** (`middleware.ts` import 정렬), warning 6 |
 | frontend `jest` | 2 suites, 6 통과 / 1 skip |
-| ai `pytest` | **미실행.** Python 3.13 필요(lock 기준), 로컬은 3.9.6. 원본 영상·`cameras.yaml`·보정 자료가 Git 밖이라 새 clone으로 원본 추론 재현 불가 |
+| ai `pytest` | **미실행.** Python 3.13 필요(lock 기준), 로컬은 3.9.6. 원본 영상·`cameras.yaml`·보정 자료가 Git 밖이라 새 clone으로 원본 추론 재현 불가. ⚠️ 2026-10-20 정정: Python 3.13.16 venv에서 `v1-contest` 실행 결과 **394개 통과 / 실패 0** (원본 추론이 아닌 단위·합성 테스트) |
 
 ## 4. 코드·자산 규모
 

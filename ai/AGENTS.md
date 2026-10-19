@@ -19,9 +19,11 @@ YOLO11n-seg 판독·도로 폭/장애물 폭 계산·품질 제한으로 차종�
 ## 검증과 실행 환경
 
 - 기준은 macOS arm64·Python 3.13.5(`requirements.txt`, `requirements-lock-macos-arm64-py313.txt`).
-- `ai/`에서 `python3.13 -m pytest -q`; 공통 진입점은 루트 `scripts/check-all.sh`.
+- 환경: `python3.13 -m venv .venv && .venv/bin/pip install -r requirements-lock-macos-arm64-py313.txt -r requirements-dev.txt`.
+- `ai/`에서 `.venv/bin/python -m pytest -q`; 공통 진입점은 루트 `scripts/check-all.sh`.
 - 별도 패키지 빌드 명령은 저장소에서 확인되지 않았다. 실행·재판정 명령은 `README.md`를 따른다.
 - 의존성·가중치 다운로드나 원본 추론을 임의 실행하지 않는다. 로컬 Python 3.13 부재로 미검증(2026-10-19).
+  ⚠️ 2026-10-20 정정: Python 3.13.16 venv에서 실행. v1-contest 394 통과, v2 396 통과(계약 테스트 2 추가).
 
 ## 금지사항과 안전
 
