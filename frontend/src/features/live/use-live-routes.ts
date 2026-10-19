@@ -12,6 +12,8 @@ export interface CctvAssessment {
   verdict: string;
   cctvId: string | null;
   confidence: number;
+  /** 판정을 근거로 못 쓴 이유 코드. null·없음 = 차단 사유 없음/알 수 없음(폴백 경로는 검사하지 않는다). */
+  evidenceBlock?: string | null;
 }
 export interface LiveRouteResult {
   routes: RouteCandidate[];

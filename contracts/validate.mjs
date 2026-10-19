@@ -36,13 +36,15 @@ async function main() {
   console.log("| 검사 | 기대 | 실제 | 결과 |");
   console.log("| --- | --- | --- | --- |");
   const validators = {};
-  for (const name of ["reading", "cctv-api"]) {
+  for (const name of ["reading", "cctv-api", "route-api"]) {
     validators[name] = ajv.compile(await json(`contracts/${name}.schema.json`));
     result(`schema/${name}`, "compiled", "compiled");
   }
   await examples("reading", "valid", validators.reading);
   await examples("reading", "invalid", validators.reading);
   await examples("cctv-api", "valid", validators["cctv-api"]);
+  await examples("route-api", "valid", validators["route-api"]);
+  await examples("route-api", "invalid", validators["route-api"]);
   const rows = await json("ai/data/cctv_readings_moran.json");
   if (!Array.isArray(rows) || rows.length === 0) throw new Error("실데이터는 비어 있지 않은 배열이어야 한다");
   for (const [index, row] of rows.entries()) {

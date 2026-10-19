@@ -1,0 +1,5 @@
+{
+  "cctv_assessments": [
+    { "edge_id": "poly-empty", "coordinates": [[127.14, 37.44]], "verdict": "UNKNOWN", "cctv_id": "cctv-example-1", "confidence": 0.9, "evidence_block": "" }
+  ]
+}

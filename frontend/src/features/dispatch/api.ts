@@ -45,6 +45,7 @@ interface BeRouteResponse {
     verdict: string;
     cctv_id: string | null;
     confidence: number;
+    evidence_block?: string | null;
   }>;
   warnings?: string[];
   calc_time_ms?: number;
@@ -106,6 +107,7 @@ export async function fetchRoutePlan(input: RoutePlanInput): Promise<LiveRouteRe
         verdict: a.verdict,
         cctvId: a.cctv_id,
         confidence: a.confidence,
+        evidenceBlock: a.evidence_block,
       })),
       warnings: raw.warnings ?? [],
     };

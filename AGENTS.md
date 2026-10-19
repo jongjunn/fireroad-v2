@@ -10,7 +10,7 @@ FIREROAD는 차량 제원·CCTV 판독·정적 진입곤란 정보를 결합하�
 | `ai/` | YOLO 판독·품질 | [AGENTS.md](ai/AGENTS.md) |
 | `frontend/` | Next.js 상황실·BFF | [AGENTS.md](frontend/AGENTS.md) |
 
-**정본은 [`contracts/`](contracts/README.md)의 JSON Schema**다. Reading은 `contracts/reading.schema.json`, CCTV HTTP 응답은 `contracts/cctv-api.schema.json`을 따른다.
+**정본은 [`contracts/`](contracts/README.md)의 JSON Schema**다. Reading은 `contracts/reading.schema.json`, CCTV HTTP 응답은 `contracts/cctv-api.schema.json`을 따른다. ⚠️ 2026-10-20 정정: 경로 응답의 `cctv_assessments[]`는 `contracts/route-api.schema.json`을 따른다(경로 응답의 나머지 필드는 아직 계약 밖).
 
 - 변경 절차: **스키마 먼저 수정 → examples 갱신 → 모듈 수정 → 검증 통과**.
 - **모듈 간 필드를 바꾸는 작업은 스키마 수정 없이 머지 금지**.
@@ -33,6 +33,7 @@ FIREROAD는 차량 제원·CCTV 판독·정적 진입곤란 정보를 결합하�
 - 근거: [`CctvVerdict.java`](backend/src/main/java/com/fireway/backend/modules/routing/domain/CctvVerdict.java)의 `verdictFor()`는 잘못된 폭·신뢰도·판정 누락을 UNKNOWN으로, `passes()`는 PASS만 참으로 처리한다.
 - 현재 이 객체에는 만료·DEMO·품질 메타데이터 검사가 없다. 위 불변식 전체가 v1 코드로 보장된다고 쓰지 않는다. 계약·안전 eval의 확장은 후속 단계다.
   ⚠️ 2026-10-20 정정: 3단계에서 강제한다. `JdbcCctvReadingLookup`이 measured_at·source_meta를 읽고 [`EvidencePolicy`](backend/src/main/java/com/fireway/backend/modules/routing/domain/EvidencePolicy.java)가 막을 이유(STALE·NO_MEASURED_AT·FUTURE_MEASURED_AT·MEASUREMENT_UNAVAILABLE·QUALITY_BLOCKED·DEMO_EVIDENCE·SOURCE_META_UNREADABLE)를 정한다. 이유가 있으면 `verdictFor()`가 UNKNOWN을 돌려 모든 호출자가 같은 규칙을 따른다. 기본값 fail-closed, 시연 서버만 env로 연다([ADR 0004](docs/adr/0004-evidence-policy.md)). 테스트: `EvidencePolicyTest`·`JdbcCctvReadingLookupTest`.
+  ⚠️ 2026-10-20 정정: 위 막을 이유는 7종이 아니라 8종이다. 이후 `measurement_status` 허용목록(`computed`만 근거) 도입으로 `MEASUREMENT_NOT_COMPUTED`가 더해졌다. 정본은 `EvidencePolicy.java`다.
   이 검사는 **고정 시나리오에 대한 규칙 검증**이다. 판독 폭의 정확도나 현장 통행 안전을 보장한다는 뜻이 아니다.
 - 규칙을 완화하는 변경(만료 기본값 늘리기, DEMO 기본 허용, 막을 이유 삭제)은 ADR 정정과 사람 승인 없이 머지 금지.
 - **AI 아닌 것을 AI라 부르지 않는다.** 정적 판독·규칙 기반 설명·목업·데모 재사용을 실제 AI 실행이나 현장 통행 검증으로 표현하지 않는다. 원칙은 `frontend/AGENTS.md`의 AI 기능 절에서 승계한다.

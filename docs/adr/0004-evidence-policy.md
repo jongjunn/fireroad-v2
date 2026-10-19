@@ -17,6 +17,8 @@ v1 경로 판단은 CCTV 판정의 폭·신뢰도·판정값만 확인했다(`Cc
    - `QUALITY_BLOCKED`(`measurement_quality.pass_blocked=true`)
    - `DEMO_EVIDENCE`(`mode=DEMO`, `demo_assignment` 존재, `footage_mode`에 demo, `decision_policy.mode`가 demo로 시작 — ai·시드가 실제로 쓰는 표식 전부)
    - `SOURCE_META_UNREADABLE`(JSON 파싱 실패, fail-closed)
+
+   ⚠️ 2026-10-20 정정: 이후 `measurement_status`를 허용목록(`computed`만 근거)으로 바꾸면서 `MEASUREMENT_NOT_COMPUTED`(키 누락·simulated·알 수 없는 값)가 추가되어 **8종**이다. 정본은 `EvidencePolicy.java`이고 프론트 라벨맵(`frontend/src/features/live/evidence-block.ts`)이 같은 집합을 따른다.
 2. 이유는 `CctvVerdict.evidenceBlock`에 싣고, `verdictFor()`가 값이 있으면 UNKNOWN을 돌려준다. `passes()`·경로 오버레이·평가 응답이 모두 이 한 함수를 거치므로 **한 곳에서 막으면 모든 호출자가 따른다.**
 3. 경로 응답의 `cctv_assessments[].evidence_block`에 이유를 노출해 화면이 "왜 UNKNOWN인지" 보여줄 수 있게 한다.
 4. 설정: `app.routing.evidence.max-age`(기본 `PT30M`), `app.routing.evidence.allow-demo`(기본 `false`). 시연 서버만 `ROUTING_ALLOW_DEMO_EVIDENCE=true`, `ROUTING_EVIDENCE_MAX_AGE=P3650D`로 연다. allow-demo여도 측정 실패·품질 차단·시각 누락 검사는 그대로다. 켜지면 기동 로그에 경고를 남긴다.
@@ -32,4 +34,5 @@ v1 경로 판단은 CCTV 판정의 폭·신뢰도·판정값만 확인했다(`Cc
 - 기본 설정에서 모란 시연 시드는 전부 UNKNOWN이 되어 경로를 해제하지 않는다. v1 화면을 재현하려면 시연 서버에 env 2줄이 필요하다(`backend/backend.env.example`).
 - 30분은 근거 없는 초기값이다. 실제 CCTV 갱신 주기를 알게 되면 그 값으로 정정한다.
 - 프론트는 아직 `evidence_block`을 표시하지 않는다(후속).
+  ⚠️ 2026-10-20 정정: 라이브 화면 3단계 목록이 사유를 한글 문구로 표시한다([스펙](../specs/2026-10-20-evidence-block-display.md)). 모르는 코드는 코드를 남긴 채 차단으로 표시한다. 필드는 `contracts/route-api.schema.json`이 정의한다(경로 응답 중 `cctv_assessments[]`만). BE 응답이 비어 BFF가 만든 폴백 assessments에는 사유 정보가 없어 표시하지 않으며, 이를 "근거 확인됨"으로 읽어서는 안 된다.
 - 이 규칙은 고정 시나리오 테스트로만 검증된다. 판독 폭 정확도나 현장 안전을 보장하지 않는다.

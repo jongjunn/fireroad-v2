@@ -7,6 +7,7 @@ import { KakaoCanvas } from "@/components/map/kakao-canvas";
 import { AttachPanel } from "@/features/incidents/components/attach-panel";
 import type { Incident } from "@/features/incidents/types";
 
+import { evidenceBlockLabel } from "../evidence-block";
 import {
   FIRE_STATION,
   LIVE_ADDRESS,
@@ -256,6 +257,14 @@ export function LiveDemoView() {
                           {a.cctvId
                             ? `CCTV ${a.cctvId} · 판독 신뢰도 ${Math.round(a.confidence * 100)}%`
                             : "모의 판독 없음"}
+                          {a.evidenceBlock && (
+                            <>
+                              <br />
+                              <span className="text-warning">
+                                {evidenceBlockLabel(a.evidenceBlock)}
+                              </span>
+                            </>
+                          )}
                         </li>
                       ))}
                     </ul>
