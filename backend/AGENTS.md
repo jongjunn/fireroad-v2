@@ -21,7 +21,7 @@ Spring Boot 3.5.16·Java 17·Gradle 기반으로 판독 저장·경로 산출·�
 - 테스트: `./gradlew test --no-daemon` (`Makefile`의 `make test`와 동일).
 - 빌드: `./gradlew build --no-daemon` (`make build`).
 - Java toolchain은 17이다. Gradle 배포본·의존성 캐시가 없으면 다운로드가 필요하다.
-- 이번 단계 빌드·테스트 실행 결과: **미확인**. 기존 결과는 `../docs/v2/baseline.md`의 과거 측정값이다.
+- 최근 검증 결과는 `../docs/v2/baseline.md`와 이후 단계 기록을 따른다.
 
 ## 금지사항
 
@@ -29,7 +29,6 @@ Spring Boot 3.5.16·Java 17·Gradle 기반으로 판독 저장·경로 산출·�
 - 만료·DEMO·품질 부족 결과를 실제 경로의 통과 근거로 사용하지 않는다. 메타데이터가 없는 것을 정상 증거로 간주하지 않는다.
 - 이미 적용된 Flyway 파일은 수정하지 않고 새 버전으로 추가한다(`CONTRIBUTING.md`).
 - 공유 토큰·서명 URL·원본 첨부를 로그나 AI 입력에 넣지 않는다. 토큰을 브라우저에 전달하지 않는다.
-- 1단계에서는 제품 코드·마이그레이션·의존성을 변경하지 않는다.
 
 ## 확인된 한계
 

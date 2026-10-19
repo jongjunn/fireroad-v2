@@ -27,4 +27,4 @@ v1은 backend·frontend·ai가 서로 다른 저장소에 있었다. AI가 한 �
 
 CI는 모듈 경로·언어 환경별로 분리하고 향후 계약 검사와 결합해야 한다. 가져온 `backend/.github/`, `frontend/.github/`의 workflow는 하위 경로에 있으므로 모노레포 루트 workflow로 자동 실행되지 않는다. 이번 단계에 CI 이전·검증은 하지 않았다.
 
-현재 샌드박스의 `.git` 쓰기 제한으로 Git 메타데이터만 `.git-local/`에 보존했다. 일반 `.git`으로의 전환은 미완료이며 제약과 전환 방법은 [AI 보안 문서](../ai-security.md)에 남긴다.
+Codex `workspace-write` 샌드박스는 `.git` 쓰기를 막는다 → Codex는 파일만 수정하고 커밋은 리뷰어가 한다(2026-10-19 정정).

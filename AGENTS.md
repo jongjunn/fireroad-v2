@@ -28,7 +28,7 @@ FIREROAD는 차량 제원·CCTV 판독·정적 진입곤란 정보를 결합하�
 
 - 이슈 → 스펙(`docs/specs/`) → 구현 → 테스트 → AI 리뷰 → **사람 승인 후 머지**.
 - 1 작업 = 1 PR, 변경 200줄 이하를 지향한다. AI는 사람 승인 단계를 대체하지 않는다.
-- 이번 1단계는 구조·규칙만 만든다. 제품 로직과 v1 기준선의 lint 오류를 바꾸지 않는다.
+- 역할 분리: Codex=구현(파일 수정), Claude=브리프·리뷰·검증·커밋. 사람(박종준)이 최종 승인.
 - 결정 변경은 원문을 지우지 않고 `⚠️ YYYY-MM-DD 정정`으로 이유를 남긴다.
 - 정본 순위: 루트 `AGENTS.md`(규칙) > `docs/adr/`(결정) > 모듈 `AGENTS.md`(모듈 규칙) > 코드 주석.
 - v1 문서의 과거 계획·당시의 “v2” 표기는 이번 재구성의 구현 완료 증거가 아니다.
@@ -44,7 +44,7 @@ FIREROAD는 차량 제원·CCTV 판독·정적 진입곤란 정보를 결합하�
 | frontend | `npx tsc --noEmit`; `npx eslint .`; `npx jest --ci` | `node_modules` 없으면 `npm ci 필요` 안내 후 SKIP |
 | ai | `python3.13 -m pytest -q` | Python 3.13 없으면 SKIP |
 
-SKIP은 통과 증거가 아니다. 이번 단계에서는 빌드·테스트를 실행하지 않고 리뷰어가 별도로 검증한다.
+SKIP은 통과 증거가 아니다.
 정적 확인: `bash -n scripts/check-all.sh`, `.claude/settings.json` JSON 파싱.
 
 ## AI 입력·보안

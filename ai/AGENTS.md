@@ -21,7 +21,7 @@ YOLO11n-seg 판독·도로 폭/장애물 폭 계산·품질 제한으로 차종�
 - 기준은 macOS arm64·Python 3.13.5(`requirements.txt`, `requirements-lock-macos-arm64-py313.txt`).
 - `ai/`에서 `python3.13 -m pytest -q`; 공통 진입점은 루트 `scripts/check-all.sh`.
 - 별도 패키지 빌드 명령은 저장소에서 확인되지 않았다. 실행·재판정 명령은 `README.md`를 따른다.
-- 의존성·가중치 다운로드나 원본 추론을 임의 실행하지 않는다. 이번 단계 테스트 결과는 **미확인**.
+- 의존성·가중치 다운로드나 원본 추론을 임의 실행하지 않는다. 로컬 Python 3.13 부재로 미검증(2026-10-19).
 
 ## 금지사항과 안전
 
@@ -31,7 +31,6 @@ YOLO11n-seg 판독·도로 폭/장애물 폭 계산·품질 제한으로 차종�
 - DEMO 판정은 실제 경로의 PASS 근거로 쓰지 않는다. 추정 폭을 실측으로, 보정 관측 수를 정확도 점수로 표현하지 않는다.
 - 원본 영상·`data/raw/**`·`configs/cameras.yaml`·보정 파일은 AI 입력 금지다. 서명 URL·토큰·번호판/얼굴 원본도 금지한다.
 - 보정은 `data/calibration/{SCALE_VERSION}/`에서 관리한다. 현재 버전은 `vehicle_width_over_pixels_native_masks_v3`이며 이전 버전과 혼합하지 않는다.
-- 1단계에서는 Python 로직·설정 데이터·의존성·가중치를 변경하지 않는다.
 
 ## 확인된 한계
 

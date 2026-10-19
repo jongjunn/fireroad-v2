@@ -35,4 +35,4 @@ backend는 Java 17, frontend는 설치된 `node_modules`(Node 22 이상·npm 10 
 - [v2 설계서](docs/v2/design.md) · [v1 기준선](docs/v2/baseline.md): 제공 문서 원문 사본. 계획·과거 측정과 현재 구현을 구분한다.
 - `docs/specs/`: 후속 작업의 스펙 위치. 이번 단계에는 스펙을 추가하지 않았다.
 
-현재 세션은 `.git` 쓰기가 막혀 이력·커밋·태그를 `.git-local/`에 보존했다. 일반 Git 명령을 사용하려면 [권한 제약과 전환 방법](docs/ai-security.md#이번-세션의-git-권한-제약)을 먼저 확인한다.
+Codex `workspace-write` 샌드박스는 `.git` 쓰기를 막는다 → Codex는 파일만 수정하고 커밋은 리뷰어가 한다(2026-10-19 정정).

@@ -18,6 +18,3 @@ ai/cctv_readings.json
 ai/motion_demo_result.json
 ai/runs/
 ai/runs_finetune/
-
-# 현재 샌드박스에서 .git 쓰기가 막혀 보존하는 로컬 Git 메타데이터
-/.git-local/

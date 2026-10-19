@@ -28,14 +28,14 @@
 - 커밋 전 비밀 스캔은 **3단계에서 CI로 추가 예정**이다. 현재 비밀 스캔·CI 게이트·비식별화는 추가하거나 실행하지 않았다.
 - 빌드·테스트는 이번 작업에서 실행하지 않는다. 리뷰어가 `scripts/check-all.sh`로 별도 검증한다.
 
-## 이번 세션의 Git 권한 제약
+## Git 권한 제약
 
-이 작업 공간의 `.git` 경로가 읽기 전용이어서 일반 `git init -b main`은 `Operation not permitted`로 실패했다.
-전체 import 이력·annotated 태그·작업 커밋은 작업 공간 안의 `.git-local/`에 보존했다. 원격은 추가하지 않았다.
-현재 Git 조회에는 루트에서 다음 환경을 지정한다.
+Codex `workspace-write` 샌드박스는 `.git` 쓰기를 막는다 → Codex는 파일만 수정하고 커밋은 리뷰어가 한다(2026-10-19 정정).
 
-```sh
-GIT_DIR="$PWD/.git-local" GIT_WORK_TREE="$PWD" git log --oneline --first-parent
-```
+## 검증 기록
 
-`.git` 쓰기가 허용된 환경에서 루트의 `.git`이 없는 것을 확인한 뒤 `mv .git-local .git`으로 일반 저장소로 전환할 수 있다. 이번 세션에서는 이 전환을 수행하지 못했다.
+⚠️ 2026-10-19 정정: 위의 실제 도구 호출 미검증 기록 이후, 리뷰어가 다음 검증을 수행했다.
+
+- Claude Code 2.1.285에서 `claude -p --output-format json`으로 더미 canary 파일 읽기를 시도했다. `.env`는 `permission_denials`에 기록되고 거부됐으며, `frontend/.env.local`도 거부됐다. `frontend/.env.example`은 허용되어 읽혔다. `.env.*` 차단과 `.env.example` 예외가 실제 권한 계층에서 동작함을 확인했고, 더미 파일은 테스트 후 삭제했다.
+- 권한 설정과 별개로 모델이 `AGENTS.md` 규칙만 보고 먼저 거절하기도 했다. 규칙 문서와 권한 설정이 이중으로 작동하지만, 문서에는 강제력이 없으므로 권한 설정이 실제 경계다.
+- 리뷰어가 `scripts/check-all.sh`를 실행했다. backend PASS(147 테스트, 실패 0), frontend FAIL(기준선과 같은 `middleware.ts` import 정렬 lint error 1건, tsc 오류 0, jest 6 통과/1 skip), ai SKIP(Python 3.13 없음). v1 기준선과 동일하여 통합으로 인한 회귀는 없었다. ai SKIP은 통과 증거가 아니다.
