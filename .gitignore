@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+node_modules/
+build/
+.gradle/
+__pycache__/
+.venv/
+.DS_Store
+
+# ai/.gitignore의 로컬 원본·보정·검토 산출물 규칙 승계
+ai/data/raw/
+ai/data/calibration/
+ai/data/*
+!ai/data/cctv_readings_moran.json
+ai/configs/cameras.yaml
+ai/cctv_readings.json
+ai/motion_demo_result.json
+ai/runs/
+ai/runs_finetune/
+
+# 현재 샌드박스에서 .git 쓰기가 막혀 보존하는 로컬 Git 메타데이터
+/.git-local/
