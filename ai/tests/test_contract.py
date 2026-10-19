@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-jsonschema = pytest.importorskip("jsonschema")
+import jsonschema  # requirements-dev.txt 필수 의존성 · 없으면 실패해야 한다
 
 from src.adapters.common import build_reading
 from src.schemas import ReadingCore

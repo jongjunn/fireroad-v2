@@ -2,6 +2,9 @@
 set -u
 
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)" || exit 1
+# --strict(CI): 준비 안 된 모듈의 SKIP 도 실패로 본다. SKIP 은 통과 증거가 아니다.
+strict=0
+[[ "${1:-}" == "--strict" ]] && strict=1
 contracts_status=SKIP
 backend_status=FAIL
 frontend_status=SKIP
@@ -48,7 +51,7 @@ else
 fi
 
 printf '\n[ai]\n'
-ai_python="$repo_root/ai/.venv/bin/python"
+ai_python="${AI_PYTHON:-$repo_root/ai/.venv/bin/python}"
 if [[ ! -x "$ai_python" ]]; then
     printf 'ai/.venv 필요 · README의 ai 환경 준비 참고 · skip\n'
 elif (
@@ -66,7 +69,8 @@ printf '| backend | %s |\n' "$backend_status"
 printf '| frontend | %s |\n' "$frontend_status"
 printf '| ai | %s |\n' "$ai_status"
 
-if [[ "$contracts_status" == FAIL || "$backend_status" == FAIL || "$frontend_status" == FAIL || "$ai_status" == FAIL ]]; then
-    exit 1
-fi
+for status in "$contracts_status" "$backend_status" "$frontend_status" "$ai_status"; do
+    [[ "$status" == FAIL ]] && exit 1
+    [[ "$strict" == 1 && "$status" == SKIP ]] && { printf 'strict: SKIP 은 실패로 처리\n'; exit 1; }
+done
 exit 0

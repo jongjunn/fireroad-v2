@@ -20,6 +20,7 @@ public record RoutePlanResult(List<RouteCandidate> routes, long calcTimeMs, int 
         this(routes, calcTimeMs, kEffective, overlapMatrix, alternativesStatus, noGoConsidered,
                 valhallaMocked, noGoMocked, vehicleUsed, List.of());
     }
+    /** evidenceBlock: 판정을 근거로 못 쓴 이유(STALE·DEMO_EVIDENCE 등). 화면이 "왜 UNKNOWN 인지"를 보여준다. */
     public record CctvAssessment(String edgeId, List<double[]> coordinates, String verdict,
-                                 String cctvId, double confidence) {}
+                                 String cctvId, double confidence, String evidenceBlock) {}
 }

@@ -32,6 +32,9 @@ FIREROAD는 차량 제원·CCTV 판독·정적 진입곤란 정보를 결합하�
 - UNCERTAIN은 경로에서 FAIL로 취급한다. 미관측·알 수 없는 차종에 PASS를 채우지 않는다.
 - 근거: [`CctvVerdict.java`](backend/src/main/java/com/fireway/backend/modules/routing/domain/CctvVerdict.java)의 `verdictFor()`는 잘못된 폭·신뢰도·판정 누락을 UNKNOWN으로, `passes()`는 PASS만 참으로 처리한다.
 - 현재 이 객체에는 만료·DEMO·품질 메타데이터 검사가 없다. 위 불변식 전체가 v1 코드로 보장된다고 쓰지 않는다. 계약·안전 eval의 확장은 후속 단계다.
+  ⚠️ 2026-10-20 정정: 3단계에서 강제한다. `JdbcCctvReadingLookup`이 measured_at·source_meta를 읽고 [`EvidencePolicy`](backend/src/main/java/com/fireway/backend/modules/routing/domain/EvidencePolicy.java)가 막을 이유(STALE·NO_MEASURED_AT·FUTURE_MEASURED_AT·MEASUREMENT_UNAVAILABLE·QUALITY_BLOCKED·DEMO_EVIDENCE·SOURCE_META_UNREADABLE)를 정한다. 이유가 있으면 `verdictFor()`가 UNKNOWN을 돌려 모든 호출자가 같은 규칙을 따른다. 기본값 fail-closed, 시연 서버만 env로 연다([ADR 0004](docs/adr/0004-evidence-policy.md)). 테스트: `EvidencePolicyTest`·`JdbcCctvReadingLookupTest`.
+  이 검사는 **고정 시나리오에 대한 규칙 검증**이다. 판독 폭의 정확도나 현장 통행 안전을 보장한다는 뜻이 아니다.
+- 규칙을 완화하는 변경(만료 기본값 늘리기, DEMO 기본 허용, 막을 이유 삭제)은 ADR 정정과 사람 승인 없이 머지 금지.
 - **AI 아닌 것을 AI라 부르지 않는다.** 정적 판독·규칙 기반 설명·목업·데모 재사용을 실제 AI 실행이나 현장 통행 검증으로 표현하지 않는다. 원칙은 `frontend/AGENTS.md`의 AI 기능 절에서 승계한다.
 
 ## 작업과 결정

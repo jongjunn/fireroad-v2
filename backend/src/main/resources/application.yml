@@ -23,6 +23,12 @@ app:
   external:
     fire-system-url: ${FIRE_SYSTEM_URL:mock://fire-system}
 
+  # CCTV 판정의 경로 근거 조건(EvidencePolicy). 기본값 fail-closed. 시연 서버만 env 로 연다(backend.env.example).
+  routing:
+    evidence:
+      max-age: ${ROUTING_EVIDENCE_MAX_AGE:PT30M}
+      allow-demo: ${ROUTING_ALLOW_DEMO_EVIDENCE:false}
+
   # ── 파일 저장소(S3) ──
   # 버킷 이름을 코드에 박지 않는다. dev/prod 버킷을 나누거나 이름이 바뀌어도 코드는 안 건드린다.
   # 실제 값은 서버의 ~/deploy/backend.env 에만 있다(backend.env.example 참고).

@@ -67,7 +67,8 @@ public class RoutePlanner {
                     Optional<CctvVerdict> v = verdicts.get(p.polygonId());
                     return new RoutePlanResult.CctvAssessment(p.polygonId(), p.pathAsLonLat(),
                             v.map(value -> value.verdictFor(vehicle.vehicleId())).orElse("UNKNOWN"),
-                            v.map(CctvVerdict::cctvId).orElse(null), v.map(CctvVerdict::confidence).orElse(0.0));
+                            v.map(CctvVerdict::cctvId).orElse(null), v.map(CctvVerdict::confidence).orElse(0.0),
+                            v.map(CctvVerdict::evidenceBlock).orElse(null));
                 }).toList());
     }
 

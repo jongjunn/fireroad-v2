@@ -23,7 +23,7 @@ v1은 원티드 AI Championship 2026 **팀 공모전** 결과물이고, v2는 �
 | --- | --- | --- |
 | 1 | 모노레포 · AGENTS.md 계층 · Claude 권한 deny(실검증) | 완료 |
 | 2 | `contracts/` 판정 계약 단일화 · 모듈 계약 테스트 | 완료 |
-| 3 | 안전 eval · CI 게이트 | 진행 예정 |
+| 3 | 판정 근거 정책(만료·DEMO·품질 → PASS 금지) · strict 검증 · CI 워크플로 | 완료(CI는 GitHub 연결 후 확인) |
 
 ## 검증
 
@@ -31,15 +31,17 @@ v1은 원티드 AI Championship 2026 **팀 공모전** 결과물이고, v2는 �
 npm ci                     # 루트: contracts 검증기
 (cd frontend && npm ci)
 python3.13 -m venv ai/.venv && ai/.venv/bin/pip install -r ai/requirements-lock-macos-arm64-py313.txt -r ai/requirements-dev.txt
-bash scripts/check-all.sh
+bash scripts/check-all.sh            # 로컬
+bash scripts/check-all.sh --strict   # CI: SKIP도 실패
 ```
 
 backend는 Java 17이 필요하고, 스크립트는 `JAVA_HOME`이 없으면 Homebrew Java 17 경로를 시도한다. 준비되지 않은 모듈은 SKIP하며 SKIP은 통과 증거가 아니다. FAIL이 하나라도 있으면 종료 코드 1.
-알려진 기준선 실패: frontend `middleware.ts` import 정렬 lint 1건(v1 그대로 보존).
+v1 기준선의 frontend lint 오류 1건은 3단계에서 정리했다. 2026-10-20 기준 4개 모듈 모두 PASS.
 
 ## 문서 지도
 
 - [공통 규칙](AGENTS.md)과 각 모듈 `AGENTS.md`: 두 AI 도구가 함께 읽는 정본. `CLAUDE.md`는 import만 한다.
-- [계약](contracts/README.md) · ADR: [모노레포](docs/adr/0001-monorepo.md) · [AGENTS 정본](docs/adr/0002-agents-md-as-source.md) · [JSON Schema 계약](docs/adr/0003-contracts-json-schema.md).
+- [계약](contracts/README.md) · ADR: [모노레포](docs/adr/0001-monorepo.md) · [AGENTS 정본](docs/adr/0002-agents-md-as-source.md) · [JSON Schema 계약](docs/adr/0003-contracts-json-schema.md) · [판정 근거 정책](docs/adr/0004-evidence-policy.md).
 - [AI 보안](docs/ai-security.md) · [AI 실수 기록](docs/mistakes.md).
+- [Codex 방향 검토(10-20)](docs/v2/review-codex-2026-10-20.md)
 - [v2 설계서](docs/v2/design.md) · [v1 기준선](docs/v2/baseline.md) · [2단계 기록](docs/v2/contracts.md).

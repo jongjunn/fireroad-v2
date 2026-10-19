@@ -1,5 +1,5 @@
-import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 
 /**
  * 라우트 보호 뼈대 — 실제 세션 판정은 인증 결정(§FRONTEND_SPEC §10-2) 확정 뒤 붙인다.

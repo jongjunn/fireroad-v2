@@ -20,11 +20,19 @@ import java.util.Map;
  * @param effectiveWidthM measured lane width remaining after obstacles (meters, from {@code ReadingCore.effective_width_m})
  * @param verdictByVehicle vehicle id → {@code "PASS"} or {@code "FAIL"} (or {@code "UNCERTAIN"} — treat as FAIL for routing)
  * @param confidence pipeline confidence (0..1), the most conservative per-vehicle judgment probability
+ * @param evidenceBlock {@link EvidencePolicy} 가 막은 이유(STALE·DEMO_EVIDENCE 등). null 이면 근거로 쓸 수 있다.
+ *                      값이 있으면 판정 원문과 무관하게 UNKNOWN — 모든 호출자가 이 한 곳을 거친다.
  */
 public record CctvVerdict(String cctvId, double effectiveWidthM,
-                          Map<String, String> verdictByVehicle, double confidence) {
+                          Map<String, String> verdictByVehicle, double confidence, String evidenceBlock) {
+
+    /** 근거 검사를 거치지 않은 판정(테스트·목). */
+    public CctvVerdict(String cctvId, double effectiveWidthM, Map<String, String> verdictByVehicle, double confidence) {
+        this(cctvId, effectiveWidthM, verdictByVehicle, confidence, null);
+    }
 
     public String verdictFor(String vehicleId) {
+        if (evidenceBlock != null) return "UNKNOWN";
         if (verdictByVehicle == null || !Double.isFinite(effectiveWidthM) || effectiveWidthM <= 0
                 || !Double.isFinite(confidence) || confidence <= 0 || confidence > 1) return "UNKNOWN";
         String value = verdictByVehicle.get(vehicleId);
