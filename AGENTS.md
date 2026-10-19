@@ -49,6 +49,13 @@ FIREROAD는 차량 제원·CCTV 판독·정적 진입곤란 정보를 결합하�
 - v1 문서의 과거 계획·당시의 “v2” 표기는 이번 재구성의 구현 완료 증거가 아니다.
 - AI 실수 발견 시 `docs/mistakes.md`에 날짜·도구·증상·원인·추가한 규칙·검사를 기록한다.
 
+## AI 작업 자산
+
+- 스킬(절차): `.claude/skills/new-task`, `contract-change`, `safety-check`. Codex도 해당 `SKILL.md`를 읽고 같은 순서를 따른다.
+- 리뷰: `.claude/agents/fireroad-reviewer.md`, 기준 `prompts/review-rubric.md`. 처리 결과는 `docs/v2/ai-review-log.md`.
+- 템플릿: `docs/specs/_template.md`, `docs/adr/_template.md`, `.github/pull_request_template.md`.
+- 팀원 온보딩: `docs/ai-collaboration.md`.
+
 ## 검증
 
 루트에서 `bash scripts/check-all.sh`를 사용한다. 모듈 디렉터리 기준 개별 명령은 다음과 같다.
