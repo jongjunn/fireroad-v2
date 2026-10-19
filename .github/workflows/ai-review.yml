@@ -17,10 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      # 시크릿이 없으면(설정 전·포크 PR) 실패 대신 건너뛰고 이유를 남긴다. 리뷰 없음 ≠ 리뷰 통과.
+      - id: key
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::notice::ANTHROPIC_API_KEY 없음 · AI 리뷰 건너뜀"; fi
+      - if: steps.key.outputs.ok == 'true'
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: anthropics/claude-code-action@v1
+      - if: steps.key.outputs.ok == 'true'
+        uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: |
