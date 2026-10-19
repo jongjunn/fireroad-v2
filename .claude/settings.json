@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(!**/.env.example)",
+      "Read(./ai/data/raw/**)",
+      "Read(./ai/configs/cameras.yaml)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./ai/data/calibration/**)",
+      "Read(./ai/data/road_region_review/**)",
+      "Read(./ai/data/measurement_review/**)",
+      "Read(./ai/data/depth_scale_review.json)",
+      "Edit(./.env)",
+      "Edit(./**/.env)",
+      "Edit(./**/.env.*)",
+      "Edit(!**/.env.example)",
+      "Edit(./ai/data/raw/**)",
+      "Edit(./ai/configs/cameras.yaml)",
+      "Edit(./**/*.pem)",
+      "Edit(./**/*.key)",
+      "Edit(./ai/data/calibration/**)",
+      "Edit(./ai/data/road_region_review/**)",
+      "Edit(./ai/data/measurement_review/**)",
+      "Edit(./ai/data/depth_scale_review.json)"
+    ],
+    "ask": [
+      "Bash(git push:*)"
+    ]
+  }
+}
