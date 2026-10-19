@@ -66,7 +66,7 @@ class CctvOverlayTest {
     void cctv_pass_verdict_unlocks_the_no_go_for_that_vehicle() {
         var polygon = polygonOnRoute("poly-pass");
         CctvReadingLookup cctv = id -> Optional.of(new CctvVerdict("cctv-42", 2.6,
-                Map.of("pump-3.5", "PASS", "pump-8", "FAIL"), 0.9));
+                Map.of("pump-3.5", "PASS", "pump-8", "FAIL"), 0.9, null));
 
         var result = build(cctv, List.of(polygon)).plan(COMMAND);
 
@@ -83,7 +83,7 @@ class CctvOverlayTest {
     void cctv_fail_verdict_hard_blocks_the_route_for_that_vehicle() {
         var polygon = polygonOnRoute("poly-fail");
         CctvReadingLookup cctv = id -> Optional.of(new CctvVerdict("cctv-77", 1.9,
-                Map.of("pump-3.5", "FAIL", "pump-8", "FAIL"), 0.88));
+                Map.of("pump-3.5", "FAIL", "pump-8", "FAIL"), 0.88, null));
 
         var result = build(cctv, List.of(polygon)).plan(COMMAND);
 

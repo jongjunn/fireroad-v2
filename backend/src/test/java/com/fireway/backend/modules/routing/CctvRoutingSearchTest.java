@@ -25,7 +25,7 @@ class CctvRoutingSearchTest {
             CctvReadingLookup cctv = id -> {
                 reads[0]++;
                 return Optional.of(new CctvVerdict("camera", 2.7,
-                        Map.of("pump-3.5", "PASS", "pump-8", "UNCERTAIN", "pump-15", "FAIL"), .9));
+                        Map.of("pump-3.5", "PASS", "pump-8", "UNCERTAIN", "pump-15", "FAIL"), .9, null));
             };
             ValhallaClient router = request -> {
                 assertThat(reads[0]).isEqualTo(1);

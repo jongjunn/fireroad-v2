@@ -1,5 +1,6 @@
 package com.fireway.backend.modules.routing.infrastructure;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireway.backend.modules.routing.application.port.CctvReadingLookup;
@@ -7,7 +8,6 @@ import com.fireway.backend.modules.routing.domain.CctvVerdict;
 import com.fireway.backend.modules.routing.domain.EvidencePolicy;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -61,14 +61,14 @@ public class JdbcCctvReadingLookup implements CctvReadingLookup {
     }
 
     private CctvVerdict mapRow(ResultSet rs, int rowNum) throws SQLException {
-        Timestamp measuredAt = rs.getTimestamp("measured_at");
+        // getTimestamp() 는 JVM 기본 시간대로 바꿔 읽는다. DATETIME 벽시계 값을 그대로 받아 KST now 와 비교한다.
+        LocalDateTime measuredAt = rs.getObject("measured_at", LocalDateTime.class);
         return new CctvVerdict(
                 rs.getString("cctv_id"),
                 nullableDouble(rs, "effective_width_m"),
                 parseVerdict(rs.getString("verdict")),
                 nullableDouble(rs, "confidence"),
-                evidenceBlock(measuredAt == null ? null : measuredAt.toLocalDateTime(),
-                        rs.getString("source_meta"), LocalDateTime.now(DB_ZONE)));
+                evidenceBlock(measuredAt, rs.getString("source_meta"), LocalDateTime.now(DB_ZONE)));
     }
 
     /** 읽을 수 없는 source_meta 는 근거 부족으로 막는다(fail-closed). */
@@ -77,8 +77,9 @@ public class JdbcCctvReadingLookup implements CctvReadingLookup {
         if (sourceMetaJson != null && !sourceMetaJson.isBlank()) {
             try {
                 meta = mapper.readValue(sourceMetaJson, OBJECT_MAP);
-            } catch (Exception e) {
-                log.warn("source_meta JSON 파싱 실패 · 근거로 쓰지 않음: {}", e.getMessage());
+            } catch (JsonProcessingException e) {
+                // 메시지에 source_meta 일부(서명 URL·좌표)가 섞일 수 있어 예외 종류만 남긴다.
+                log.warn("source_meta JSON 파싱 실패 · 근거로 쓰지 않음: {}", e.getClass().getSimpleName());
                 return "SOURCE_META_UNREADABLE";
             }
         }

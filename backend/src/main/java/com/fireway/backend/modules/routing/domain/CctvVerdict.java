@@ -26,11 +26,6 @@ import java.util.Map;
 public record CctvVerdict(String cctvId, double effectiveWidthM,
                           Map<String, String> verdictByVehicle, double confidence, String evidenceBlock) {
 
-    /** 근거 검사를 거치지 않은 판정(테스트·목). */
-    public CctvVerdict(String cctvId, double effectiveWidthM, Map<String, String> verdictByVehicle, double confidence) {
-        this(cctvId, effectiveWidthM, verdictByVehicle, confidence, null);
-    }
-
     public String verdictFor(String vehicleId) {
         if (evidenceBlock != null) return "UNKNOWN";
         if (verdictByVehicle == null || !Double.isFinite(effectiveWidthM) || effectiveWidthM <= 0

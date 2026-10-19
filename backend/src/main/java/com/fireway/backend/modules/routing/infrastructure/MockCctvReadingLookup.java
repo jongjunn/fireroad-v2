@@ -4,7 +4,6 @@ import com.fireway.backend.modules.routing.application.port.CctvReadingLookup;
 import com.fireway.backend.modules.routing.domain.CctvVerdict;
 import java.util.Map;
 import java.util.Optional;
-import org.springframework.stereotype.Component;
 
 /**
  * Deterministic mock CCTV verdicts for the routing planner. Every no-go polygon id gets a
@@ -20,8 +19,10 @@ import org.springframework.stereotype.Component;
  * is exercised end-to-end with these verdicts.
  * ⚠️ Roughly 45% of polygons yield a PASS verdict (bucket 0..44) for small pumper (pump-3.5), 25% also
  * pass mid pumper (pump-8), 10% also pass large pumper (pump-15). The rest fail every vehicle.
+ * <p>
+ * ⚠️ 2026-10-20 정정: 스프링 빈이 아니다. 근거 검사(EvidencePolicy) 없이 PASS 를 만들기 때문에
+ * 운영 컨텍스트에 올라갈 수 있으면 안 된다. 테스트가 직접 생성하거나 {@code @Import} 한다.
  */
-@Component
 public class MockCctvReadingLookup implements CctvReadingLookup {
 
     @Override
@@ -43,6 +44,6 @@ public class MockCctvReadingLookup implements CctvReadingLookup {
                 "cctv-" + Integer.toHexString(polygonId.hashCode() & 0xFFFF),
                 effectiveWidthM,
                 Map.of("pump-3.5", smallVerdict, "pump-8", midVerdict, "pump-15", largeVerdict),
-                Math.min(0.98, confidence)));
+                Math.min(0.98, confidence), null));
     }
 }

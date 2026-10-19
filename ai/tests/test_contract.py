@@ -25,3 +25,6 @@ def test_build_reading_matches_contract(effective_width, flags):
     jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker()).validate(reading)
     assert reading["effective_width_m"] == effective_width
     assert "pump-15" not in reading["verdict"]
+    # backend EvidencePolicy 는 computed 만 경로 근거로 쓴다 — 생산자가 빠뜨리면 실제 판독이 전부 막힌다.
+    assert reading["source_meta"]["measurement_status"] == "computed"
+    assert reading["source_meta"]["measurement_quality"]["pass_blocked"] is bool(flags)

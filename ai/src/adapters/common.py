@@ -39,6 +39,9 @@ def build_reading(
     테이블 컬럼명(V3__init_cctv_readings.sql)과 정확히 맞춰야 한다.
     """
     metadata = dict(source_meta or {})
+    # ReadingCore 가 있다는 것은 측정이 끝났다는 뜻이다(실패는 MeasurementUnavailableError 로 먼저 빠진다).
+    # backend EvidencePolicy 는 computed 만 경로 근거로 쓴다 — 호출자가 다른 값을 줬으면 그대로 둔다.
+    metadata.setdefault("measurement_status", "computed")
     metadata["measurement_quality"] = {
         "flags": list(reading_core.quality_flags),
         "pass_blocked": bool(reading_core.quality_flags),

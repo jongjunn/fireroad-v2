@@ -21,7 +21,10 @@ public record EvidencePolicy(Duration maxAge, boolean allowDemo) {
         if (measuredAt.isAfter(now.plusMinutes(1))) return "FUTURE_MEASURED_AT";
         if (Duration.between(measuredAt, now).compareTo(maxAge) > 0) return "STALE";
         Map<String, ?> meta = sourceMeta == null ? Map.of() : sourceMeta;
-        if ("unavailable".equals(meta.get("measurement_status"))) return "MEASUREMENT_UNAVAILABLE";
+        Object status = meta.get("measurement_status");
+        if ("unavailable".equals(status)) return "MEASUREMENT_UNAVAILABLE";
+        // 허용목록: computed 만 근거가 된다. 키 누락·simulated·알 수 없는 값은 막는다(fail-closed).
+        if (!"computed".equals(status)) return "MEASUREMENT_NOT_COMPUTED";
         if (meta.get("measurement_quality") instanceof Map<?, ?> quality
                 && Boolean.TRUE.equals(quality.get("pass_blocked"))) return "QUALITY_BLOCKED";
         if (!allowDemo && isDemo(meta)) return "DEMO_EVIDENCE";

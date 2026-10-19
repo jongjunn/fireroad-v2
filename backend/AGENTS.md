@@ -33,6 +33,8 @@ Spring Boot 3.5.16·Java 17·Gradle 기반으로 판독 저장·경로 산출·�
 ## 확인된 한계
 
 - `CctvVerdict`에는 시각·모드·품질 필드가 없다. `JdbcCctvReadingLookup`은 최신 행을 정렬해 읽지만 만료·DEMO·품질 조건을 검사하지 않는다.
+  ⚠️ 2026-10-20 정정: `JdbcCctvReadingLookup`이 measured_at·source_meta를 읽고 `EvidencePolicy`가 막을 이유를 `CctvVerdict.evidenceBlock`에 싣는다(ADR 0004). `CctvVerdict` 생성은 항상 evidenceBlock을 명시한다(기본값 생성자 없음). `MockCctvReadingLookup`은 빈이 아니며 테스트 전용이다.
+- 최신 행 1건만 본다. 최신 행이 막히면 더 오래된 유효 행으로 대체하지 않는다(fail-closed, 의도).
 - `shared/security/ApiTokenInterceptor`는 `API_TOKEN`이 비면 인증을 통과시킨다.
 - `ApiTokenConfig`의 보호 대상은 `/api/incidents`, 그 하위 경로와 `/api/files/upload-url`이다. 모든 API가 보호된다고 쓰지 않는다.
 - `RuleBasedExplanationBuilder`는 규칙 기반 설명이다. LLM 연동으로 표현하지 않는다.

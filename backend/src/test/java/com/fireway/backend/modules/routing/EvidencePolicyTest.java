@@ -53,6 +53,20 @@ class EvidencePolicyTest {
     }
 
     @Test
+    void exactly_max_age_is_still_fresh_one_second_later_is_stale() {
+        assertThat(STRICT.blockReason(NOW.minusMinutes(30), LIVE, NOW)).isNull();
+        assertThat(STRICT.blockReason(NOW.minusMinutes(30).minusSeconds(1), LIVE, NOW)).isEqualTo("STALE");
+    }
+
+    @Test
+    void only_computed_measurement_counts_as_evidence() {
+        assertThat(STRICT.blockReason(NOW, null, NOW)).isEqualTo("MEASUREMENT_NOT_COMPUTED");
+        assertThat(STRICT.blockReason(NOW, Map.of(), NOW)).isEqualTo("MEASUREMENT_NOT_COMPUTED");
+        assertThat(STRICT.blockReason(NOW, Map.of("measurement_status", "simulated"), NOW))
+                .isEqualTo("MEASUREMENT_NOT_COMPUTED");
+    }
+
+    @Test
     void future_timestamp_is_not_treated_as_fresh() {
         assertThat(STRICT.blockReason(NOW.plusMinutes(10), LIVE, NOW)).isEqualTo("FUTURE_MEASURED_AT");
     }
@@ -61,7 +75,7 @@ class EvidencePolicyTest {
     void failed_measurement_and_quality_block_win_over_a_pass() {
         assertThat(STRICT.blockReason(NOW, Map.of("measurement_status", "unavailable"), NOW))
                 .isEqualTo("MEASUREMENT_UNAVAILABLE");
-        assertThat(STRICT.blockReason(NOW, Map.of("measurement_quality",
+        assertThat(STRICT.blockReason(NOW, Map.of("measurement_status", "computed", "measurement_quality",
                 Map.of("flags", List.of("low_mask_coverage"), "pass_blocked", true)), NOW))
                 .isEqualTo("QUALITY_BLOCKED");
     }
@@ -69,10 +83,10 @@ class EvidencePolicyTest {
     @Test
     void every_known_demo_marker_blocks_unless_demo_is_allowed() {
         List<Map<String, Object>> demoMarkers = List.of(
-                Map.of("mode", "DEMO"),
-                Map.of("footage_mode", "substitute_demo"),
-                Map.of("demo_assignment", Map.of("evidence_cctv_id", "a1")),
-                Map.of("decision_policy", Map.of("mode", "demo_estimated_width")));
+                Map.of("mode", "DEMO", "measurement_status", "computed"),
+                Map.of("footage_mode", "substitute_demo", "measurement_status", "computed"),
+                Map.of("demo_assignment", Map.of("evidence_cctv_id", "a1"), "measurement_status", "computed"),
+                Map.of("decision_policy", Map.of("mode", "demo_estimated_width"), "measurement_status", "computed"));
         for (Map<String, Object> meta : demoMarkers) {
             assertThat(STRICT.blockReason(NOW, meta, NOW)).as(meta.toString()).isEqualTo("DEMO_EVIDENCE");
             assertThat(new EvidencePolicy(Duration.ofMinutes(30), true).blockReason(NOW, meta, NOW))
